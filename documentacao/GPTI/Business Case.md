@@ -1,12 +1,14 @@
 # Business Case - SubTracker
 
-**Versão:** 2.0  
-**Data:** 03/10/2026  
+**Versão:** 2.1  
+**Data da revisão documental:** 28/11/2026  
 **Patrocinador:** Diogo Silveira Mendonça  
 **Gerentes do projeto:** Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes  
 **Equipe de desenvolvimento:** Ronald Teixeira de Assis, Rodrigo Américo Nascimento D'Icarahy e Thiago Souza da Silva
 
 > Este documento justifica o projeto, compara alternativas, resume custo, benefício e risco e recomenda uma opção. Os valores em reais são **hipóteses declaradas** na seção 8.1; nenhum deles é previsão de mercado. Os dados externos foram conferidos nas páginas originais e têm a fonte indicada na seção 12.
+>
+> Esta revisão atualiza o retrato do repositório e consolida 152 h como estimativa total de referência, conforme decisão registrada para esta revisão. A aprovação formal do patrocinador, o apontamento de horas realizadas e a alocação das horas por pacote continuam sem evidência neste documento.
 
 ## 1. Resumo Executivo
 
@@ -14,7 +16,8 @@ O SubTracker é uma aplicação web responsiva que centraliza as assinaturas rec
 
 - **Problema:** muitos consumidores acumulam várias assinaturas, e boa parte dos que cancelam diz não ter aproveitado o serviço como deveria.
 - **Solução:** um painel único com total mensal e anual, importação de extrato, metas por categoria e atalho de cancelamento.
-- **Estado atual:** front-end implementado (13 dos 18 casos de uso); back-end real, banco de dados, autenticação segura e publicação serão feitos até o Marco 3 (segunda semana de dezembro de 2026).
+- **Estado do repositório consultado em 28/11/2026:** aplicação React 19/Vite/TypeScript integrada a uma API Express/TypeScript com Prisma e PostgreSQL; há autenticação, operações de assinaturas e orçamentos. A importação CSV é processada no frontend. Não foram localizadas rotas de API para catálogo de serviços ou histórico/descarte de importações, nem perfil de administrador ou publicação de produção. A inspeção do código não equivale a teste ou aceite.
+- **Cobertura funcional observada:** 12 dos 18 UCs têm implementação identificável no repositório (UC01–UC04, UC06, UC09–UC11, UC13, UC14, UC17 e UC18). UC05, UC07, UC08, UC12, UC15 e UC16 não estão integralmente implementados. Login, cadastro e recuperação de senha são funcionalidades adicionais, sem mudança formal de escopo localizada.
 - **Investimento:** 152 horas de esforço, equivalentes a **R$ 1.520,00** em custo econômico. O desembolso de caixa é **R$ 0,00**, pois nenhum recurso financeiro foi pré-aprovado (Termo de Abertura, seção 11).
 - **Resultado financeiro (hipotético, se houver cobrança):** cenário-base com VPL de **R$ 124,54** em 12 meses; o projeto só se paga com cerca de **48 assinantes pagantes** ao fim desse período.
 - **Recomendação:** seguir com o desenvolvimento como projeto acadêmico e **adiar a decisão de cobrar** para depois do Marco 3, condicionando-a à validação de demanda (seção 11).
@@ -50,7 +53,7 @@ Metas propostas, a validar com o patrocinador. "Quando medir" refere-se a datas 
 | O1 | Entregar o sistema integrado | 100% dos casos de uso do escopo aprovado funcionando com front-end, back-end e banco | Marco 3 (segunda semana de dezembro de 2026) | Patrocinador |
 | O2 | Facilitar a descoberta de assinaturas | Em extrato CSV de teste com pelo menos 10 lançamentos, reconhecer 80% ou mais das assinaturas do catálogo presentes | Marco 3 | Gerentes |
 | O3 | Dar clareza ao usuário | Em teste com 5 usuários-alvo, pelo menos 4 encontram o total mensal e a projeção anual em até 30 segundos | Marco 3 | Gerentes |
-| O4 | Controlar o custo | Desembolso de caixa de R$ 0,00 e custo econômico de até R$ 1.520,00 (152 h) até o Marco 3 | Marco 3 | Patrocinador |
+| O4 | Controlar o custo | Desembolso de caixa de R$ 0,00 e custo econômico estimado de até R$ 1.520,00 (152 h) até o Marco 3; horas realizadas ainda não registradas neste documento | Marco 3 | Patrocinador |
 | O5 | Viabilidade da cobrança (hipotético) | Se houver cobrança, atingir 48 assinantes pagantes ou mais em 12 meses (ponto de equilíbrio do VPL) | 12 meses após o lançamento | Equipe e patrocinador |
 
 ## 5. Solução Proposta
@@ -61,7 +64,7 @@ O SubTracker é uma aplicação web responsiva (Termo de Abertura, seção 5).
 
 **Fora do escopo:** pagamento ou processamento financeiro real, cancelamento automático no provedor, integração direta com bancos ou cartões, sincronização com serviços externos e aplicativos nativos.
 
-**Estado atual (repositório em 03/10/2026):** front-end em React com dados simulados por `json-server`; 13 dos 18 casos de uso implementados. Pendentes até o Marco 3: back-end real, banco de dados, autenticação segura, publicação, integração e testes. A situação de UC05, UC07, UC08, UC15 e UC16 depende de decisão do patrocinador (ver `EAP.md`, seção 4).
+**Estado do repositório consultado em 28/11/2026:** a aplicação inclui frontend React e API Express com PostgreSQL/Prisma e autenticação. O frontend importa CSV; não foram localizadas API para manutenção do catálogo, histórico de arquivos importados ou descarte persistente, nem publicação em produção. A inspeção estática identifica implementação parcial de 12 dos 18 UCs, sem constituir verificação de aceite. UC05, UC07, UC08, UC12, UC15 e UC16 permanecem incompletos; sua retirada ou alteração de escopo depende de decisão formal do patrocinador. O esforço efetivamente realizado não está registrado aqui.
 
 ## 6. Benefícios Esperados
 
@@ -107,7 +110,7 @@ Todas são hipóteses declaradas e devem ser revisadas quando houver dados reais
 | - | -------- | ----- |
 | P1 | Valor da hora de trabalho: salário de referência de programador de R$ 1.500/mês, 6 h/dia em escala 5x2 (30 h/semana). Divisor padrão de 150 h/mês (30 ÷ 6 x 30) | R$ 10,00 por hora, bruto, sem encargos |
 | P2 | O mesmo valor da hora é usado para os gerentes (só foi informado o do programador) | R$ 10,00 por hora |
-| P3 | Esforço restante: 138 h (88 h de programação e 50 h de gestão) mais 14 h de reserva de contingência de 10% (`Dicionário da EAP`, seção 5) | 152 h |
+| P3 | Estimativa total de referência: 138 h de trabalho mais 14 h de contingência (10%), totalizando 152 h. A distribuição entre pessoas e pacotes não foi ratificada; as horas efetivamente realizadas não estão registradas. | 152 h |
 | P4 | O esforço do front-end já feito não foi registrado e é custo afundado; fica fora do investimento | Excluído |
 | P5 | Horizonte de análise | 12 meses |
 | P6 | Taxa de desconto: meta Selic de 13,75% ao ano (desde 16/09/2026), convertida em taxa mensal | 1,079% ao mês |
@@ -122,21 +125,14 @@ Todas são hipóteses declaradas e devem ser revisadas quando houver dados reais
 
 | Item | Horas | Custo |
 | ---- | ----- | ----- |
-| Programação (3 pessoas) | 88 | R$ 880,00 |
-| Gestão (4 gerentes) | 50 | R$ 500,00 |
-| Subtotal | 138 | R$ 1.380,00 |
+| Trabalho do projeto (distribuição por pessoa/pacote pendente) | 138 | R$ 1.380,00 |
 | Reserva de contingência (10%) | 14 | R$ 140,00 |
 | Infraestrutura durante o projeto (plano gratuito, uso acadêmico) | – | R$ 0,00 |
 | **Investimento inicial (custo econômico)** | **152** | **R$ 1.520,00** |
 
 O **desembolso de caixa é R$ 0,00**: o Termo de Abertura (seção 11) informa que nenhum recurso financeiro foi pré-aprovado e que o projeto usa horas dos integrantes, o repositório GitHub e ferramentas gratuitas. O **custo econômico** é o valor dos recursos consumidos mesmo sem saída de dinheiro: aqui, as 152 horas dos integrantes valoradas a R$ 10,00 por hora. Ninguém será pago, mas essas horas poderiam ter outro uso, e ignorá-las faria o projeto parecer gratuito. Por isso entram na análise como investimento, de forma conservadora.
 
-**Origem das horas** (pacotes do `Dicionário da EAP.md`, versão 3.0; são estimativas por julgamento, sem base histórica de projetos anteriores):
-
-| Grupo | Pacotes (horas) | Total |
-| ----- | --------------- | ----- |
-| Programação | 1.3.7 (4), 1.4.1 (12), 1.4.2 (16), 1.4.3 (12), 1.4.4 (8), 1.4.5 (8), 1.4.6 (8), 1.5.1 (12), 1.5.2 (8) | 88 h |
-| Gestão | 1.1.1 (16), 1.1.2 (20), 1.5.3 (6), 1.6.1 (8) | 50 h |
+**Alocação das horas:** a estimativa de 138 h de trabalho e 14 h de contingência é uma referência agregada. A distribuição anterior por papel e por pacote não corresponde à EAP/Dicionário atualmente disponíveis e não foi ratificada; portanto, não é usada como baseline detalhada. O apontamento de horas realizadas e a decomposição devem ser aprovados antes de comparação de esforço planejado versus realizado.
 
 ### 8.3 Benefícios esperados (receita hipotética)
 
@@ -238,7 +234,7 @@ As premissas do produto estão no Termo de Abertura (seção 8). As premissas fi
 
 ### Viabilidade técnica
 
-O front-end em React 19, Vite e TypeScript já funciona com 13 dos 18 casos de uso (README e `Refinamento da Prototipagem`, seção 4). Falta o back-end real, o banco, a autenticação segura e a publicação, com 88 h de programação previstas contra uma capacidade de cerca de 120 h até a segunda semana de dezembro (folga de aproximadamente 23 h após a contingência). A equipe ainda não comprovou o back-end real, e esse é o principal ponto de atenção.
+A inspeção do repositório consultado em 28/11/2026 identifica frontend React 19/Vite/TypeScript, API Express/TypeScript, Prisma, PostgreSQL e autenticação. O backend próprio já existe; contudo, não foram localizadas rotas para manutenção de catálogo nem para histórico/descarte de importações. A inspeção estática não comprova integração operacional, segurança testada, publicação ou aceite. Doze UCs têm implementação identificável, enquanto seis permanecem incompletos, conforme a seção 5. O principal ponto de atenção é formalizar a mudança em relação à baseline simulada e validar os fluxos pendentes.
 
 ### Viabilidade econômica
 
@@ -256,9 +252,9 @@ O sistema usa fluxos simples (cadastro em dois passos, painel, importação de C
 
 ## 12. Fontes e referências
 
-- Termo de Abertura do SubTracker, versão 1.0 (seções 2, 5, 6, 8, 10 e 11).
+- Termo de Abertura do SubTracker (seções 2, 5, 6, 8, 10 e 11).
 - Repositório github.com/SouzTH/SubTracker: README, `documentacao/Cronograma.md` e `documentacao/Refinamento_da_Prototipagem_SubTracker.md`.
-- `EAP.md` e `Dicionário da EAP.md`, versão 3.0 (esforço de 138 h e contingência de 14 h).
+- Estimativa agregada de referência desta revisão: 138 h de trabalho e 14 h de contingência; a alocação detalhada por pacote permanece pendente.
 - Selic: o Copom reduziu a meta de 14% para 13,75% ao ano em 16/09/2026 (Poder360 e Itatiaia, 16/09/2026).
 - Pesquisa Assinaturas 2025 (Opinion Box e Vindi, 2.023 brasileiros, maio de 2025): InvestNews, "Tudo por assinatura", 18/05/2026.
 - Percentuais de assinaturas digitais (69%) e motivos de cancelamento: Exame, 16/08/2025.

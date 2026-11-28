@@ -1,7 +1,11 @@
 # Dicionário da EAP - SubTracker
 
-**Versão:** 2.0  
-**Data:** 03/10/2026
+**Versão:** 2.1  
+**Data da revisão documental:** 28/11/2026
+
+> Esta revisão atualiza os recursos e o estado do repositório, sem declarar aceite funcional. As estimativas detalhadas abaixo são a decomposição anterior (228 h de pacotes + 23 h de contingência), não ratificada como alocação do total agregado de 152 h adotado no Business Case e no Plano para esta revisão. A distribuição das 138 h de trabalho e das 14 h de contingência por pacote/pessoa permanece pendente; os valores antigos são preservados para rastreabilidade, não como baseline vigente.
+
+> As datas de início e término abaixo são datas planejadas na versão anterior, não evidência de execução. O Termo de Abertura registra Marco 2 em 06/10/2026; o Plano propõe 17/11/2026 e Marco 3 de 07 a 11/12/2026. Não foi localizada aprovação formal do replanejamento nem aceite dos marcos.
 
 ## 1. Finalidade
 
@@ -125,7 +129,7 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Marco relacionado | Marco 2 |
 | Critérios de aceitação | UC01–UC04 operacionais no front-end e consistentes com os dados de teste e a lógica da aplicação. |
 | Dependências | 1.3.1 |
-| Recursos necessários | React, Tailwind, react-hook-form, zod, react-query, json-server. |
+| Recursos necessários | React, Tailwind, react-hook-form, Zod, TanStack Query, API Express/TypeScript e pacote `@subtracker/shared`. |
 | Custo estimado | 20 horas de esforço |
 | Premissas e restrições | O histórico de cobranças é parte da assinatura; não há tabela de cobrança separada no escopo da versão 1. |
 | Riscos associados | Atraso no desenvolvimento; mudanças nos requisitos; dificuldade de comunicação. |
@@ -166,16 +170,16 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 
 | Campo | Descrição |
 | ----- | --------- |
-| Descrição do trabalho | Permitir o upload de extratos, a leitura da estrutura CSV/OFX e a identificação/descartes de lançamentos recorrentes. |
-| Entregas | Tela de importação, histórico de extratos, função de conciliação e descarte de lançamento. |
+| Descrição do trabalho | A interface permite selecionar e processar arquivos CSV e identificar lançamentos reconhecidos; não há suporte a OFX. |
+| Entregas | Importação CSV no frontend e conciliação escolhida pelo usuário. Histórico persistente de arquivos e descarte persistente de lançamentos não foram localizados. |
 | Responsável | Rodrigo. |
 | Início e término previstos | 06/10/2026 a 17/11/2026 |
 | Marco relacionado | Marco 2 |
 | Critérios de aceitação | UC13–UC16 funcionais e com histórico preservado; importação aceita CSV e rejeita layouts incompatíveis. |
 | Dependências | 1.3.1 |
-| Recursos necessários | React, biblioteca de leitura de CSV, controles de upload, json-server e lógica de filtro por datas/descrições/valor. |
+| Recursos necessários | React, controles de upload, parser CSV no frontend e chamadas à API de assinaturas para criar/atualizar registros. |
 | Custo estimado | 16 horas de esforço |
-| Premissas e restrições | O repositório já possui importação em CSV; OFX ainda não foi implementado. A autenticação é simulada e os dados ficam em db.json. |
+| Premissas e restrições | O repositório possui importação CSV no frontend; OFX, histórico de importações e descarte persistente não foram localizados. A inspeção não comprova teste funcional nem aceite. |
 | Riscos associados | Atraso no desenvolvimento; mudanças nos requisitos; falha na importação de extratos. |
 
 ### 3.10 Código 1.3.6 - Relatório e tutorial
@@ -199,15 +203,15 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Campo | Descrição |
 | ----- | --------- |
 | Descrição do trabalho | Definir a estrutura da API e a modelagem do banco com as cinco entidades do domínio: Assinatura, Serviço, Categoria, Extrato Importado e Teto Orçamentário. |
-| Entregas | Estrutura da API, diagrama/descrição de entidades e dados de referência. |
+| Entregas | API Express/TypeScript, schema Prisma e migrations para PostgreSQL; os modelos atuais incluem usuário, assinaturas, orçamentos, sessões de atualização e tokens de redefinição de senha. |
 | Responsável | Rodrigo. |
 | Início e término previstos | 06/10/2026 a 12/10/2026 |
 | Marco relacionado | Marco 2 |
 | Critérios de aceitação | Estrutura de dados e API alinhadas com os casos de uso da primeira versão e com o modelo do repositório atual. |
 | Dependências | 1.2.1 |
-| Recursos necessários | json-server, db.json, documentação do domínio e regras do sistema. |
-| Custo estimado | 10 horas de esforço |
-| Premissas e restrições | Não há backend real, banco relacional real ou hospedagem; o ambiente atual é simulado. |
+| Recursos necessários | Express, TypeScript, Prisma, PostgreSQL em Docker, variáveis de ambiente e documentação do domínio. |
+| Custo estimado | 10 horas de esforço (estimativa anterior não ratificada; ver nota inicial) |
+| Premissas e restrições | O backend e o banco local existem no repositório; não há evidência de hospedagem de produção. |
 | Riscos associados | Atraso no desenvolvimento; dificuldades de comunicação; mudanças nos requisitos. |
 
 ### 3.12 Código 1.4.2 - API de Assinaturas
@@ -215,13 +219,13 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Campo | Descrição |
 | ----- | --------- |
 | Descrição do trabalho | Implementar endpoints e regras de negócio para cadastro, consulta, atualização e remoção de assinaturas, além de controles de status. |
-| Entregas | API de associações, regras de edição e eventos de status. |
+| Entregas | API de assinaturas, regras de edição e eventos de status. |
 | Responsável | Ronald. |
 | Início e término previstos | 12/10/2026 a 31/10/2026 |
 | Marco relacionado | Marco 2 |
-| Critérios de aceitação | UC01–UC04 atendidos pelos endpoints e pela lógica de persistência em json-server. |
+| Critérios de aceitação | Endpoints de assinaturas implementados com persistência Prisma/PostgreSQL e autenticação; atendimento e aceite dos UC01–UC04 dependem de validação funcional. |
 | Dependências | 1.4.1 |
-| Recursos necessários | json-server, db.json, rotas de assinatura, validação de dados. |
+| Recursos necessários | Express, Prisma/PostgreSQL, rotas protegidas de assinaturas e validação compartilhada com Zod. |
 | Custo estimado | 8 horas de esforço |
 | Premissas e restrições | O sistema não realiza cobrança real; todas as operações são de registro e acompanhamento. |
 | Riscos associados | Atraso no desenvolvimento; mudanças nos requisitos; baixa participação do time. |
@@ -231,13 +235,13 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Campo | Descrição |
 | ----- | --------- |
 | Descrição do trabalho | Implementar a manutenção do catálogo de serviços e as operações de orientação e cancelamento junto ao provedor. |
-| Entregas | API de serviços, links de cancelamento, catálogo base e consulta. |
+| Entregas | CRUD de serviços e API de catálogo planejados; o repositório consultado mantém catálogo estático no frontend e não possui rotas de serviços. |
 | Responsável | Thiago. |
 | Início e término previstos | 12/10/2026 a 31/10/2026 |
 | Marco relacionado | Marco 2 |
-| Critérios de aceitação | UC05–UC08 atendidos, com acesso ao catálogo e orientação de cancelamento. |
+| Critérios de aceitação | UC05–UC08 permanecem critérios planejados; não há evidência de implementação da API/CRUD de serviços. A consulta estática e o link de cancelamento não demonstram o atendimento de UC05, UC07 ou UC08. |
 | Dependências | 1.4.1 |
-| Recursos necessários | json-server, db.json, roteamento de serviço e UI de consulta. |
+| Recursos necessários | Persistência/API de serviços e interface de administração, ainda não localizadas no repositório. |
 | Custo estimado | 8 horas de esforço |
 | Premissas e restrições | O cancelamento é sempre conduzido pelo usuário; não há integração automática com provedores externos. |
 | Riscos associados | Atraso no desenvolvimento; mudanças nos requisitos; baixa participação dos integrantes. |
@@ -251,9 +255,9 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Responsável | Equipe de desenvolvimento. |
 | Início e término previstos | 12/10/2026 a 31/10/2026 |
 | Marco relacionado | Marco 2 |
-| Critérios de aceitação | UC09–UC12 simulados e consistentes com os valores de consumo e categoria. |
+| Critérios de aceitação | A API permite consultar e atualizar orçamentos; UC09–UC11 têm implementação identificável. UC12 (exclusão) permanece incompleto; definir teto igual a zero não é exclusão literal. |
 | Dependências | 1.4.1 |
-| Recursos necessários | json-server, db.json e regras de cálculo do orçamento por categoria. |
+| Recursos necessários | Express, Prisma/PostgreSQL, rotas autenticadas de orçamento e regras de cálculo por categoria. |
 | Custo estimado | 6 horas de esforço |
 | Premissas e restrições | Categoria é base do domínio e não há módulo de manutenção independente. |
 | Riscos associados | Mudanças nos requisitos; atraso no desenvolvimento; dificuldades de comunicação. |
@@ -262,14 +266,14 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 
 | Campo | Descrição |
 | ----- | --------- |
-| Descrição do trabalho | Implementar a importação e leitura de extratos, a identificação de lançamentos recorrentes e o descarte de lançamentos inválidos. |
-| Entregas | Endpoints de upload e processamento de extratos, histórico de importação e conciliação. |
+| Descrição do trabalho | API de importação, histórico e descarte estavam previstos; no repositório consultado, a leitura CSV ocorre no frontend e os resultados são aplicados às assinaturas. |
+| Entregas | Não foram localizados endpoints para upload/processamento, histórico de importação ou descarte persistente. A interface realiza a seleção e conciliação CSV. |
 | Responsável | Rodrigo. |
 | Início e término previstos | 06/10/2026 a 17/11/2026 |
 | Marco relacionado | Marco 2 |
-| Critérios de aceitação | UC13–UC16 atendidos, com leitura de CSV e registros de histórico e descarte. |
+| Critérios de aceitação | UC13–UC14 têm implementação identificável na interface; UC15–UC16 permanecem incompletos. Aceite e limiares do Plano dependem de testes documentados. |
 | Dependências | 1.4.1 |
-| Recursos necessários | json-server, db.json, lógica de parser de CSV, filtro de descrição/valor/data. |
+| Recursos necessários | Parser CSV no frontend e API de assinaturas; uma API de importações não foi localizada. |
 | Custo estimado | 12 horas de esforço |
 | Premissas e restrições | OFX ainda não foi implementado. O sistema não conecta diretamente a bancos ou cartões. |
 | Riscos associados | Atraso no desenvolvimento; falha na importação; mudanças nos requisitos. |
@@ -285,7 +289,7 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Marco relacionado | Marco 2 |
 | Critérios de aceitação | UC17 e UC18 atendidos e acessíveis a partir da interface, com projeção e links de cancelamento. |
 | Dependências | 1.4.2, 1.4.3, 1.4.4, 1.4.5 |
-| Recursos necessários | json-server, dados do sistema, visualização de relatório e acesso ao tutorial. |
+| Recursos necessários | Dados obtidos pela API de assinaturas/orçamentos e visualização do relatório no frontend. Tutorial dentro da aplicação não foi localizado. |
 | Custo estimado | 6 horas de esforço |
 | Premissas e restrições | O cálculo é baseado em dados cadastrados pelo usuário e não em movimentação financeira real. |
 | Riscos associados | Mudanças nos requisitos; atraso no desenvolvimento; dificuldades de comunicação. |
@@ -294,16 +298,16 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 
 | Campo | Descrição |
 | ----- | --------- |
-| Descrição do trabalho | Integrar as telas criadas com a API simulada para garantir que os dados de assinaturas, serviços, tetos e extratos estejam em sincronização. |
-| Entregas | Fluxo integrado de dados e comunicação funcional entre front-end e json-server. |
+| Descrição do trabalho | Integrar o frontend à API Express e ao PostgreSQL, usando autenticação e os endpoints disponíveis para assinaturas, perfil e orçamentos. |
+| Entregas | Integração implementada nos módulos disponíveis; integração de CRUD de serviços e API de importações não foi localizada. |
 | Responsável | Ronald, Rodrigo e Thiago. |
 | Início e término previstos | 18/11/2026 a 24/11/2026 |
 | Marco relacionado | Marco 3 |
 | Critérios de aceitação | Operações CRUD e importação respondendo corretamente em end-to-end. |
 | Dependências | 1.3.2, 1.3.3, 1.3.4, 1.3.5, 1.4.2, 1.4.3, 1.4.4, 1.4.5 |
-| Recursos necessários | Front-end na etapa atual, json-server, dados de teste e GitHub. |
+| Recursos necessários | Frontend, API Express/TypeScript, Prisma/PostgreSQL em Docker, dados sintéticos e GitHub. |
 | Custo estimado | 10 horas de esforço |
-| Premissas e restrições | Não há backend real nem banco externo, somente simulação por json-server. |
+| Premissas e restrições | A API e o banco existem no repositório; execução integrada, hospedagem e aceite precisam de evidências próprias. |
 | Riscos associados | Atraso no desenvolvimento; dificuldades de comunicação; mudanças nos requisitos. |
 
 ### 3.18 Código 1.5.2 - Testes de validação funcional
@@ -347,9 +351,9 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | Responsável | Gerência + equipe. |
 | Início e término previstos | 07/12/2026 a 11/12/2026 |
 | Marco relacionado | Marco 3 |
-| Critérios de aceitação | Entregas finais revisadas, repostadas e consistentes com a documentação e a versão entregue. |
+| Critérios de aceitação | Entregas finais revisadas, publicadas e consistentes com a documentação e a versão entregue. |
 | Dependências | 1.5.3 |
-| Recursos necessários | Repositório, documentos finales, GIT e feedback dos stakeholders. |
+| Recursos necessários | Repositório, documentos finais, Git e feedback dos stakeholders. |
 | Custo estimado | 8 horas de esforço |
 | Premissas e restrições | O projeto encerra na segunda semana de dezembro de 2026, em linha com o cronograma acadêmico informado. |
 | Riscos associados | Atraso no desenvolvimento; ausência de integrantes; dificuldades de comunicação. |
@@ -357,24 +361,28 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 ## 4. Observações
 
 - O custo estimado foi tratado em horas de esforço; não há valor/hora oficial, salário ou orçamento real definido para a equipe.
-- A infraestrutura foi tratada como cenário acadêmico A, sem custo real de produção: Vercel Hobby + Supabase Free.
-- A capacidade total estimada é de 252 horas, calculada como: 3 programadores × 4 h/semana × 9 semanas + 4 gerentes × 4 h/semana × 9 semanas.
-- O esforço total estimado da EAP somou 228 horas. A reserva de contingência, separada dos pacotes, equivale a 10% do esforço total, ou seja, 23 horas.
-- Em termos de linha de base: esforço total + contingência = 251 horas, dentro da capacidade nominal de 252 horas.
+- O Business Case usa R$ 10,00/h como hipótese para análise econômica; isso não comprova valor-hora acordado nem custo realizado.
+- O repositório usa PostgreSQL em Docker no ambiente local. Não há evidência de implantação em produção nem de contratação de hospedagem.
+- A estimativa agregada adotada para esta revisão é de 138 h de trabalho + 14 h de contingência = 152 h. A distribuição por pacote e pessoa não foi ratificada.
+- A tabela detalhada deste Dicionário soma 228 h de pacotes + 23 h de contingência. Esses valores são uma estimativa anterior não ratificada e não devem ser somados como baseline vigente.
+- A capacidade de 252 h decorre da premissa antiga (3 desenvolvedores + 4 gerentes, 4 h/semana por pessoa, 9 semanas); não constitui evidência de capacidade disponível, esforço restante ou horas realizadas.
 
-## 5. Premissas confirmadas pelo usuário e lacunas relevantes
+## 5. Premissas Registradas e Lacunas Relevantes
 
 | Item | Confirmação |
 | ---- | ----------- |
 | Programação | Ronald, Rodrigo e Thiago |
 | Matheus | Não integra a programação; o papel foi indicado como fora do time de desenvolvimento |
 | Dedicação | 4 h/semana por pessoa, sem considerar provas e feriados, salvo nova informação |
-| Marcos | Marco 1 = 05/10/2026; Marco 2 = 17/11/2026; entrega final = 07/12/2026 a 11/12/2026 |
+| Marcos | Termo de Abertura: Marco 1 = 05/10/2026 e Marco 2 = 06/10/2026; Plano: Marco 2 = 17/11/2026 e Marco 3 = 07/12/2026 a 11/12/2026. A diferença é uma proposta de replanejamento sem aprovação formal localizada. |
 | Escopo | UC01–UC18 mantidos |
 | Cobranças | Vinculada à Assinatura; sem tabela própria |
 | Infraestrutura | Acadêmica, sem custo real de produção |
-| Custo | Em horas de esforço e sem valores financeiros reais |
-| Reserva | 10% do esforço total, separada dos pacotes |
+| Custo | 152 h e R$ 1.520,00 como referência agregada do Business Case; alocação detalhada e horas realizadas pendentes |
+| Reserva | 14 h agregadas (10% de 138 h), separadas dos pacotes; distribuição por risco pendente |
 
-- Lacuna mantida: a definição do papel de Matheus fora do código de desenvolvimento não foi corroborada por documentos do repositório; a equipe confirmou que ele saiu do time de programação.
-- A partir do contexto real disponível, a implementação foi tratada como front-end funcional em React + Vite + TypeScript, com back-end simulado em json-server, sem banco real nem hospedagem em produção.
+- O repositório consultado em 28/11/2026 contém frontend React + Vite + TypeScript e API Express + Prisma + PostgreSQL, com autenticação. Não há evidência de hospedagem em produção.
+- A inspeção estática identifica 12 UCs com implementação no repositório (UC01–UC04, UC06, UC09–UC11, UC13, UC14, UC17 e UC18); UC05, UC07, UC08, UC12, UC15 e UC16 permanecem incompletos. Isso não equivale a teste ou aceite.
+- Login, cadastro e recuperação de senha são funcionalidades adicionais ao conjunto de UCs; não foi localizada mudança formal aprovada para incorporá-las.
+- A implementação atual diverge da premissa de `json-server` presente nas estimativas detalhadas originais; a formalização dessa mudança e a revisão da alocação de esforço permanecem pendentes.
+- As responsabilidades registradas para os pacotes são propostas da versão anterior, salvo confirmação formal posterior da equipe.

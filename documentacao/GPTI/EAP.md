@@ -1,5 +1,7 @@
 # EAP - SubTracker
 
+**Revisão documental:** 28/11/2026. A EAP abaixo descreve o escopo planejado; não é, por si só, evidência de implementação ou aceite.
+
 ## 1. Visão geral
 A Estrutura Analítica do Projeto (EAP) do SubTracker foi reestruturada para refletir o escopo da versão 1, conforme o Termo de Abertura, a Fonte de Verde e as respostas do grupo. A EAP está alinhada ao produto e ao projeto, sem incluir Cobranças nem manutenção de Categorias como módulos independentes.
 
@@ -80,8 +82,13 @@ flowchart TD
 - Categoria ficou como domínio-base com seed populado, e não como módulo de manutenção.
 - O histórico de cobranças permanece vinculado à Assinatura, conforme resposta do grupo.
 - A EAP foi estruturada em entregas de produto e projeto, seguindo o critério de decomposição da disciplina.
+- O repositório consultado em 28/11/2026 contém frontend React e API Express com Prisma/PostgreSQL. A API atual cobre autenticação, assinaturas e orçamentos; catálogo de serviços e importações não têm API própria identificada.
+- Na inspeção estática, há implementação identificável de UC01–UC04, UC06, UC09–UC11, UC13, UC14, UC17 e UC18. UC05, UC07, UC08, UC12, UC15 e UC16 permanecem incompletos; essa contagem não representa teste funcional ou aceite.
+- O backend real e as telas de autenticação excedem a premissa anterior de `json-server`; não foi localizada aprovação formal da mudança de escopo. A EAP continua representando o escopo-alvo até decisão do patrocinador.
 
 ## 5. Registro de uso de IA
+
+As células de decisão abaixo permanecem em branco porque não foi fornecida evidência das decisões da equipe; não devem ser interpretadas como aceitas.
 
 | O que foi sugerido | Decisão do grupo (aceito/recusado) | Justificativa |
 | ------------------ | ---------------------------------- | ------------- |

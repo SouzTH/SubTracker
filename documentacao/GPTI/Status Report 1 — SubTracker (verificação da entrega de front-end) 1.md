@@ -1,5 +1,7 @@
 # Status Report 1 — SubTracker
 
+> **Registro histórico.** Este relatório descreve a entrega de front-end simulada verificada em outubro de 2026 e não representa o estado do repositório consultado em 28/11/2026, que já contém API própria e PostgreSQL. Os resultados, pendências e recomendações abaixo são preservados como evidência do corte original; não houve reteste nesta revisão documental e nenhum aceite formal é inferido.
+
 Verificação da entrega de front-end da PSW (Marco 1) · Grupo de gerência: Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes
 
 ## 1. Data de status e período coberto
@@ -158,12 +160,14 @@ Não foi localizada solicitação de mudança aprovada para nenhum dos itens aba
 
 ---
 
-## Pontos a confirmar antes de entregar (apagar esta seção na versão final)
+## Pendências registradas na preparação deste relatório
 
-1. **Data de corte e versão testada.** O corte usado é 06/10, mas a ferramenta usou 12/10. Obtenham o commit da PSW em 06/10 (`git log --until="2026-10-06 23:59"`) e confirmem que o código testado corresponde a ele; se houve commits depois, refaçam a bateria nessa versão.
-2. **Respostas divergentes entre vocês e a ferramenta:** item 4 (build: vocês não sabiam, a ferramenta diz que passou), item 5 (`npm run server`), item 6 (backup do `db.json`: vocês não fizeram, a ferramenta diz que fez e restaurou), item 11 (F5 voltando ao painel) e item 12 (a ferramenta viu dois usuários; confirmem que o `db.json` tem mais de um). Rodem `git status` e `git diff frontend/db.json` para garantir que o `db.json` não ficou com dados inseridos por vocês (como o valor do Spotify); se ficou, restaurem a base original a partir do git.
-3. **Reproduzam vocês mesmos** os itens que decidem o resultado: 16 a 20, 23, 25 a 27, 37, 38, 43, 45 a 49, 53, 55 e 56. O professor compara este relatório com a verificação dele, e uma diferença sem explicação pesa contra o grupo.
-4. **Conferir contra o Plano (seções 2.2 e 2.3):** matriz RQ01 a RQ08, o que é UC12 e UC18 (se UC18 for só o link de cancelamento, o pacote 1.3.6 pode mudar de resultado), e os limiares de 10 lançamentos e 80%.
-5. **Dicionário:** o arquivo verificado é a versão 2.0; confirmem se a vigente é outra.
-6. **Decisão do grupo sobre 1.3.2:** as operações passaram, e o “Falhou” vem do critério de consistência (“Em -7 dias”). Se considerarem isso só um defeito de apresentação, o resultado muda para Passou e o defeito permanece em Q-01.
-7. **Prazos:** os prazos das seções 5 e 6 são propostas; ajustem à realidade da PSW.
+Os itens abaixo registram dúvidas e validações pendentes na preparação da versão original. Não são instruções de execução atuais e não há evidência neste documento de que tenham sido resolvidos posteriormente.
+
+1. **Data de corte e versão testada:** o corte declarado é 06/10, mas parte da verificação ocorreu até 12/10. Não foi fornecido commit ou tag que prove que a versão testada corresponde ao corte.
+2. **Divergências de evidência:** foram registradas diferenças entre as respostas do grupo e da ferramenta nos itens 4, 5, 6, 11 e 12 do questionário. O relatório original não apresenta conciliação posterior dessas divergências nem evidência de estado final do `db.json`.
+3. **Reprodução dos resultados:** os itens 16 a 20, 23, 25 a 27, 37, 38, 43, 45 a 49, 53, 55 e 56 foram apontados para reprodução pelo grupo. Este relatório não documenta um reteste posterior.
+4. **Alinhamento com o Plano:** a matriz RQ01–RQ08, a interpretação de UC12 e UC18 e os limiares de importação precisavam ser conferidos com a baseline então vigente.
+5. **Versão do Dicionário:** a verificação usou a versão 2.0, de 03/10/2026; a versão vigente à época não foi confirmada no relatório.
+6. **Classificação do pacote 1.3.2:** o resultado “Falhou” foi atribuído à inconsistência de cobrança vencida (“Em -7 dias”), embora as operações principais tenham passado. A decisão de classificação pelo grupo ficou pendente.
+7. **Prazos:** os prazos das seções 5 e 6 eram propostas da gerência, não datas formalmente aprovadas.

@@ -2,8 +2,10 @@
 
 # SubTracker
 
-**Versão:** 1.1  
-**Data:** 05/10/2026
+**Versão:** 1.2  
+**Data da revisão documental:** 28/11/2026
+
+> Esta revisão acrescenta o estado observado do repositório e esclarece a diferença entre datas originais e propostas de replanejamento. Não altera nem substitui aprovação formal do patrocinador.
 
 ## Patrocinador
 
@@ -143,6 +145,8 @@ Além do cadastro manual de assinaturas, a plataforma oferece mecanismos de impo
 - Painel de acompanhamento e relatório de impacto financeiro.
 - Links e orientações para cancelamento junto aos provedores.
 
+**Estado observado do repositório em 28/11/2026:** há frontend React e API Express com Prisma/PostgreSQL e autenticação. O frontend processa CSV; não foram localizadas rotas para manutenção de catálogo, histórico de importações ou descarte persistente, nem perfil de Administrador ou publicação em produção. A inspeção estática identifica 12 UCs com implementação no repositório; UC05, UC07, UC08, UC12, UC15 e UC16 permanecem incompletos. Esse registro não equivale a teste ou aceite e não altera o escopo aprovado.
+
 ## 5.3 Funcionalidades Fora do Escopo
 
 - Pagamento real de assinaturas.
@@ -202,14 +206,18 @@ Entregáveis:
 - Estrutura Analítica do Projeto (EAP).
 - Dicionário da EAP.
 
-### Marco 2 - Primeira Versão Funcional do Sistema (06/10/2026)
+### Marco 2 - Primeira Versão Funcional do Sistema
+
+**Data da baseline original:** 06/10/2026. O Plano do Projeto propõe 17/11/2026 como data replanejada; não foi localizada aprovação formal dessa alteração nem evidência de aceite do marco.
 
 Entregáveis:
 
 - Frontend implementado.
 - Funcionalidades principais previstas para a primeira versão.
 
-### Marco 3 - Integração do Sistema e Encerramento do Projeto (DD/11-12/2026)
+### Marco 3 - Integração do Sistema e Encerramento do Projeto
+
+**Data no Termo original:** não preenchida. O Plano do Projeto propõe 07/12/2026 a 11/12/2026; a data oficial e a aprovação do replanejamento ainda precisam ser confirmadas pelo patrocinador.
 
 Entregáveis:
 

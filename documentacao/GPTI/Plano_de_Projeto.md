@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| **Versão** | 3.0 (substitui a v2.0) |
-| **Data** | 04/10/2026 |
+| **Versão** | 3.1 (revisão documental da v3.0) |
+| **Data da revisão documental** | 28/11/2026 |
 | **Disciplinas** | Programação de Software Web (PSW) e Gerenciamento de Projetos de TI (GPTI), CEFET/RJ |
 | **Patrocinador** | Diogo Silveira Mendonça |
 | **Gerência do projeto (GPTI)** | Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes |
@@ -18,6 +18,8 @@
 > **Como ler este plano.** O Plano **não repete** o que já está definido nos documentos-base; ele os integra e aponta a fonte. Em caso de divergência, vale a regra: **EAP e Dicionário** definem o trabalho (pacotes, esforço, datas, responsáveis); o **Business Case** define a justificativa, os objetivos de negócio, o patrocinador e a lógica de custo; **este Plano** define como tudo isso é gerenciado (prazo, custo, recursos, partes interessadas, riscos, controle).
 >
 > Itens marcados com **[confirmar]** dependem de informação que não consta nos documentos e devem ser validados pela equipe. As divergências encontradas entre os documentos e o tratamento dado a cada uma estão no **Anexo A**; o que mudou em relação à v2.0 está no **Anexo B**.
+>
+> Esta revisão harmoniza a documentação com o repositório consultado em 28/11/2026 e com a estimativa agregada de 152 h adotada para esta revisão. Não constitui aprovação formal de mudança de escopo, cronograma ou orçamento pelo patrocinador. A alocação por pacote, o apontamento de horas realizadas e a ratificação das datas continuam pendentes.
 
 ---
 
@@ -61,9 +63,9 @@ Descrever como o projeto SubTracker será planejado, executado, monitorado e enc
 - **Facilitar o cancelamento:** link direto e orientações para cancelar na plataforma do provedor (o cancelamento é sempre conduzido pelo usuário);
 - **Emitir relatório de impacto:** distribuição por categoria, ranking, projeção mensal e custo anual.
 
-**Produto.** Aplicação web responsiva (mobile-first) com 5 entidades de domínio (Assinatura, Serviço, Categoria, Extrato Importado e Teto Orçamentário), 18 casos de uso (UC01 a UC18), 2 perfis de acesso (Usuário e Administrador) e protótipo de 7 telas.
+**Produto previsto.** Aplicação web responsiva (mobile-first), com os 18 casos de uso da baseline e perfis Usuário e Administrador previstos nos requisitos. A interface atual não possui perfil de Administrador nem CRUD do catálogo.
 
-**Situação atual (Business Case, seção 5; Dicionário, seção 5).** O repositório tem front-end em React 19, Vite e TypeScript, com dados simulados por `json-server` (`db.json`), autenticação simulada e importação de extrato em CSV; **13 dos 18 casos de uso** estão implementados. Não há back-end real, banco relacional, hospedagem em produção nem leitura de OFX. A situação de **UC05, UC07, UC08, UC15 e UC16 depende de decisão do patrocinador** (Anexo A, D3).
+**Situação do repositório consultado em 28/11/2026.** O projeto contém frontend React 19/Vite/TypeScript e API Express/TypeScript com Prisma e PostgreSQL, além de autenticação. O frontend importa CSV; não foram localizadas rotas de API para catálogo de serviços ou histórico/descarte de importações. Não há evidência de implantação em produção ou leitura de OFX. A inspeção estática identifica implementação de UC01–UC04, UC06, UC09–UC11, UC13, UC14, UC17 e UC18; UC05, UC07, UC08, UC12, UC15 e UC16 permanecem incompletos. Essa leitura não é teste funcional nem aceite formal. Login, cadastro e recuperação de senha são funcionalidades adicionais sem mudança formal de escopo localizada.
 
 **Cobertura do plano.** Do início previsto em 03/10/2026 à entrega final, na segunda semana de dezembro de 2026 (07 a 11/12/2026).
 
@@ -82,8 +84,8 @@ Descrever como o projeto SubTracker será planejado, executado, monitorado e enc
 | P2 | A dedicação é de **4 h por semana por pessoa** (3 desenvolvedores e 4 gerentes), sem considerar provas e feriados. | Dicionário, seção 5 | R2 |
 | P3 | O modelo de dados é congelado ao final de 1.4.1 (12/10/2026); mudanças posteriores passam por controle de mudanças. | Plano | R7 |
 | P4 | Para contar dias úteis (DU), o Plano desconta sábados, domingos e os feriados de 12/10, 02/11 e 20/11/2026. As datas do Dicionário foram mantidas. | Plano | R7 |
-| P5 | A infraestrutura é acadêmica e sem custo real de produção (cenário A: Vercel Hobby e Supabase Free); o caixa é R$ 0,00. | Dicionário, seção 4; Business Case, seção 8.2 | Orçamento |
-| P6 | **A linha de base de esforço (228 h) pressupõe back-end simulado em `json-server`**, como descrevem os pacotes 1.4.x e 1.5.1 do Dicionário. Back-end real com banco exigiria mudança de escopo. | Dicionário | R4 |
+| P5 | O repositório usa PostgreSQL em Docker no ambiente local. Não há evidência de hospedagem de produção; o desembolso de caixa do projeto permanece declarado como R$ 0,00. | Repositório; Business Case, seção 8.2 | Orçamento |
+| P6 | O repositório atual contém API Express/TypeScript, Prisma e PostgreSQL. Essa implementação difere da antiga premissa de `json-server`; a formalização da mudança de escopo e a alocação do esforço continuam pendentes. | Repositório; Dicionário, seções 3 e 5 | R4 |
 | P7 | A linha de base de importação de extratos é **CSV**. Leitura de OFX não está implementada e fica fora da linha de base até decisão do patrocinador. | Dicionário (1.3.5, 1.4.5); Business Case (seção 5) | R1, R6 |
 | P8 | As estimativas de esforço são por julgamento, sem base histórica de projetos anteriores. | Business Case, seção 8.2 | R2, R7 |
 | P9 | Matheus não integra o desenvolvimento; a equipe é a descrita no cabeçalho. | Dicionário, seção 5 | R3 |
@@ -150,7 +152,7 @@ Os critérios abaixo verificam os objetivos O1 a O4 do Business Case e são exer
 | 3 | **Cancelamento:** na tela de detalhes de qualquer assinatura de um serviço do catálogo, o botão "Cancelar no Provedor" abre a página cadastrada para aquele serviço. | O1 | 1.3.3, 1.3.6, 1.5.2 |
 | 4 | **Relatório:** o custo anual projetado é coerente com os dados cadastrados (por exemplo, R$ 491,60 por mês geram R$ 5.899,20 por ano) e a distribuição por categoria soma 100%. | O1 | 1.3.6, 1.4.6, 1.5.2 |
 | 5 | **Clareza:** em teste com 5 usuários-alvo, pelo menos 4 encontram o total mensal e a projeção anual em até 30 segundos. | O3 | 1.5.2 |
-| 6 | **Integração:** os UC01 a UC18 do escopo aprovado funcionam de ponta a ponta entre front-end, API e dados (CRUD e importação). A definição de "API e dados" depende da decisão D1. | O1 | 1.5.1, 1.5.2 |
+| 6 | **Integração:** os UCs mantidos na baseline funcionam de ponta a ponta entre frontend, API e dados; a evidência deve identificar os UCs não implementados e não substitui aprovação formal de mudança de escopo. A API atual usa Express, Prisma e PostgreSQL. | O1 | 1.5.1, 1.5.2 |
 | 7 | **Esforço e custo:** esforço realizado dentro da linha de base da seção 7 e desembolso de caixa de R$ 0,00. | O4 | 1.1.2 |
 
 ## 2.6 Gerenciamento do Escopo
@@ -208,7 +210,7 @@ Reprodução da EAP do projeto (documento `EAP.md`), decomposta por **entrega**,
 
 # 4. Dicionário da EAP (resumo)
 
-O Dicionário completo (`Dicionário da EAP.md`, v2.0) detalha, para cada pacote: descrição do trabalho, entregas, responsável, datas, marco, critérios de aceitação, dependências, recursos, custo em horas, premissas e riscos. **Este plano usa esses valores como linha de base.** A tabela abaixo é um resumo para consulta; havendo diferença, vale o Dicionário.
+O Dicionário completo (`Dicionário da EAP.md`) detalha, para cada pacote, descrição, entregas, responsável, datas, critérios, dependências, recursos e riscos. **As estimativas individualizadas atualmente registradas no Dicionário somam 228 h e não foram ratificadas como alocação do total de 152 h adotado nesta revisão.** A tabela abaixo preserva a estimativa anterior para rastreabilidade; havendo divergência de escopo, consulte a decisão formal do patrocinador, não presuma que os valores antigos constituem baseline.
 
 | Pacote | Entregas (resumo) | Critério de aceite (resumo) | Responsável (Dicionário) | Esforço (h) | Marco |
 |--------|-------------------|-----------------------------|--------------------------|:-----------:|:-----:|
@@ -232,7 +234,7 @@ O Dicionário completo (`Dicionário da EAP.md`, v2.0) detalha, para cada pacote
 | **1.5.2** Testes de validação funcional | Checklist, evidências e correções | Fluxos principais e críticos concluídos, sem divergência importante com o escopo | Ronald, Rodrigo, Thiago | 12 | 3 |
 | **1.5.3** Ajustes e validação final | Sistema ajustado, registros de correção | Sistema estável e documentação alinhada à versão entregue | Ronald, Rodrigo, Thiago | 8 | 3 |
 | **1.6.1** Documentação final e entrega | Documentação final, EAP e Dicionário finalizados, repositório atualizado | Entregas revisadas e consistentes com a versão entregue | Gerência + equipe | 8 | 3 |
-| | | | **Total dos pacotes** | **228** | |
+| | | | **Total da estimativa anterior (não ratificada)** | **228** | |
 
 ---
 
@@ -240,9 +242,9 @@ O Dicionário completo (`Dicionário da EAP.md`, v2.0) detalha, para cada pacote
 
 ## 5.1 Gerenciamento do Prazo
 
-- **Unidade:** dia útil (DU). Início previsto em 03/10/2026; marcos conforme o Dicionário.
+- **Unidade:** dia útil (DU). Datas previstas no Dicionário, mantidas como planejamento anterior e não como prova de execução ou aceite.
 - **Calendário:** descontados sábados, domingos e os feriados de 12/10, 02/11 e 20/11/2026 (premissa P4).
-- **Fonte das datas:** início e término previstos de cada pacote no Dicionário. As **durações em DU** abaixo são derivadas dessas datas; **esforço (h) e duração são coisas diferentes**: um pacote de 16 h pode durar 6 semanas porque cada pessoa dedica 4 h por semana.
+- **Fonte das datas:** início e término previstos de cada pacote no Dicionário. As **durações em DU** abaixo são derivadas dessas datas; **esforço (h) e duração são coisas diferentes**. A ratificação das datas propostas e o status de execução não estão documentados.
 - **Base das estimativas:** julgamento da equipe, sem base histórica (premissa P8). Por isso o Plano não usa estimativa de três pontos, que exigiria dados que não existem.
 - **Mudança:** atraso acima de 3 DU em pacote do caminho crítico, ou que consuma a contingência, exige registro de mudança.
 - **Acompanhamento:** revisão semanal do cronograma e do caminho crítico.
@@ -274,7 +276,7 @@ O Dicionário completo (`Dicionário da EAP.md`, v2.0) detalha, para cada pacote
 | 1.5.3 Ajustes e validação final ★ | 1.5.2 (TI) | 8 | 04/12 | 11/12 | 6 | 0 | 3 |
 | 1.6.1 Documentação final e entrega ★ | 1.5.3 (TT) | 8 | 07/12 | 11/12 | 5 | 0 | 3 |
 
-★ = no caminho crítico.
+★ = no caminho crítico segundo o planejamento original. As datas são estimativas do Dicionário e não comprovam conclusão; o Marco 2 planejado para 17/11 já passou e não há aceite formal registrado neste plano.
 
 ## 5.3 Caminho Crítico e Folgas
 
@@ -289,9 +291,9 @@ Datas conforme o Dicionário e o Business Case.
 
 | Marco | Data | O que está concluído | Pacotes |
 |-------|------|----------------------|---------|
-| **Marco 1** | 05/10/2026 | Documentos de gestão e levantamento de requisitos; Plano do Projeto aprovado. (1.2.2 termina em 10/10; ver Anexo A, D6) | 1.1.1, 1.2.1 |
-| **Marco 2** | 17/11/2026 | Estrutura, módulos de front-end e API (assinaturas, serviços, tetos, extratos, relatório) concluídos; demonstração ao patrocinador | 1.2.2, 1.3.1 a 1.3.6, 1.4.1 a 1.4.6 |
-| **Marco 3** | 07 a 11/12/2026 (entrega final em 11/12) | Integração, testes, ajustes, documentação final e entrega aprovada | 1.5.1 a 1.5.3, 1.6.1 |
+| **Marco 1** | 05/10/2026 (baseline original) | Documentos de gestão e levantamento de requisitos; conclusão e aceite formal não confirmados neste plano. | 1.1.1, 1.2.1 |
+| **Marco 2** | 17/11/2026 (data planejada no Plano; já transcorrida) | Entrega planejada de módulos frontend e API; conclusão e aceite não comprovados por este documento | 1.2.2, 1.3.1 a 1.3.6, 1.4.1 a 1.4.6 |
+| **Marco 3** | 07 a 11/12/2026 (proposta do Plano; ratificação formal não localizada) | Integração, testes, ajustes, documentação final e entrega sujeita a validação e aceite | 1.5.1 a 1.5.3, 1.6.1 |
 
 ---
 
@@ -362,11 +364,13 @@ flowchart LR
 - **Unidade de custo:** **horas de esforço**, como no Dicionário (seção 4: "custo em horas de esforço e sem valores financeiros reais"). Não há orçamento financeiro pré-aprovado.
 - **Desembolso de caixa:** **R$ 0,00** (Business Case, seção 8.2; infraestrutura acadêmica).
 - **Custo econômico:** as horas são valoradas a **R$ 10,00 por hora** (Business Case, premissas P1 e P2, valor bruto, sem encargos, igual para desenvolvedores e gerentes). A valoração serve para a análise do Business Case; ninguém será pago, mas as horas poderiam ter outro uso.
-- **Reserva de contingência:** 10% do esforço dos pacotes, **separada dos pacotes** e ligada a eventos de risco (seção 7.5). Sem reserva de gestão.
+- **Reserva de contingência de referência:** 14 h, separada dos pacotes (seção 7.5); a alocação por risco permanece pendente.
 - **Aprovação de estouro:** estouro acima de 10% das horas de um pacote, ou qualquer uso de contingência, exige registro de mudança com ciência do patrocinador (proposta).
 - **Relatório:** horas realizadas × orçadas, acompanhadas no status semanal.
 
-## 7.2 Esforço e Custo por Pacote (linha de base)
+## 7.2 Estimativa Detalhada Anterior por Pacote (Não Ratificada)
+
+Os valores abaixo são a decomposição anterior do Dicionário v2.0, cuja soma é 228 h mais 23 h de contingência. Eles **não são a linha de base de esforço desta revisão**: não há alocação aprovada que reconcilie esses valores com o total de referência de 152 h. Permanecem aqui apenas para rastreabilidade; não devem ser usados para afirmar esforço realizado, capacidade ou custo aprovado.
 
 | Pacote | Esforço (h) | Custo econômico (R$) |
 |--------|:-----------:|---------------------:|
@@ -391,11 +395,13 @@ flowchart LR
 | 1.5.3 Ajustes e validação final | 8 | 80 |
 | 1.6.1 Documentação final e entrega | 8 | 80 |
 | **Subtotal dos pacotes** | **228** | **2.280** |
-| Reserva de contingência (10%, arredondada) | 23 | 230 |
-| **Linha de base de esforço e custo econômico** | **251** | **2.510** |
-| Capacidade nominal (Dicionário, seção 4) | 252 | 2.520 |
+| Reserva anterior (não ratificada) | 23 | 230 |
+| **Total anterior (não ratificado)** | **251** | **2.510** |
+| Referência agregada desta revisão | 152 | 1.520 |
 
-## 7.3 Resumo por Entrega
+## 7.3 Resumo Anterior por Entrega (Não Ratificado)
+
+Este resumo repete a distribuição anterior de 228 h + 23 h e tem o mesmo caráter histórico/não ratificado descrito na seção 7.2.
 
 | Entrega (EAP) | Esforço (h) | Custo econômico (R$) |
 |---------------|:-----------:|---------------------:|
@@ -405,53 +411,30 @@ flowchart LR
 | 1.4 Server-Side | 50 | 500 |
 | 1.5 Integração, Testes e Validação | 30 | 300 |
 | 1.6 Encerramento | 8 | 80 |
-| **Subtotal** | **228** | **2.280** |
-| Contingência | 23 | 230 |
-| **Total** | **251** | **2.510** |
+| **Subtotal anterior** | **228** | **2.280** |
+| Contingência anterior | 23 | 230 |
+| **Total anterior (não ratificado)** | **251** | **2.510** |
 
-## 7.4 Comparação com o Business Case
+## 7.4 Linha de Base Agregada de Esforço e Custo
 
-O Business Case (seções 1, 8.2 e 9) trabalha com **152 h = R$ 1.520,00** (138 h de pacotes + 14 h de contingência) e cita pacotes do Dicionário na versão 3.0 (por exemplo, 1.3.7), que não constam do Dicionário v2.0 nem da EAP em vigor. A linha de base deste plano parte do Dicionário v2.0, que é o documento de pacotes disponível e consistente com a EAP.
+Para harmonização desta revisão, adota-se o total de referência do Business Case: 138 h de trabalho mais 14 h de contingência, totalizando 152 h e R$ 1.520,00 de custo econômico hipotético à taxa de R$ 10,00/h. O desembolso de caixa declarado é R$ 0,00. Esta adoção documental não comprova aprovação formal do patrocinador nem horas efetivamente realizadas.
 
-| Item | Business Case | Este plano (Dicionário v2.0) | Diferença |
-|------|--------------:|-----------------------------:|----------:|
-| Esforço dos pacotes | 138 h | 228 h | +90 h |
-| Contingência | 14 h | 23 h | +9 h |
-| **Esforço total** | **152 h** | **251 h** | **+99 h** |
-| Custo econômico (R$ 10,00/h) | R$ 1.520,00 | R$ 2.510,00 | +R$ 990,00 |
-| Desembolso de caixa | R$ 0,00 | R$ 0,00 | — |
+| Item | Referência adotada | Estado |
+|------|-------------------:|--------|
+| Trabalho do projeto | 138 h / R$ 1.380,00 | Total agregado; distribuição por pacote/pessoa pendente |
+| Contingência | 14 h / R$ 140,00 | Total agregado; distribuição por risco pendente |
+| **Total de referência** | **152 h / R$ 1.520,00** | Harmonizado com o Business Case |
+| Desembolso de caixa | R$ 0,00 | Declarado no Termo de Abertura; confirmar na prestação de contas |
 
-**Consequência:** o objetivo O4 do Business Case ("custo econômico de até R$ 1.520,00 (152 h)") e a análise financeira da seção 8 (VPL de R$ 124,54, payback e ponto de equilíbrio de 48 assinantes) precisam ser recalculados com o investimento de R$ 2.510,00 se a equipe confirmar o Dicionário v2.0 como linha de base (Anexo A, D7). O valor de R$ 10.000,00 da v2.0 deste plano **foi descartado**: não tinha lastro no Business Case (caixa zero) nem no Dicionário (custo em horas).
+As tabelas das seções 7.2 e 7.3 e os valores do Dicionário que totalizam 228 h + 23 h são estimativas anteriores não ratificadas e não formam a baseline adotada aqui. A alocação detalhada e o registro de horas realizadas permanecem pendentes; não foram distribuídos proporcionalmente nem inferidos nesta revisão.
 
-## 7.5 Contingência Ligada a Eventos
+## 7.5 Reserva de Contingência
 
-A contingência só pode ser usada quando o evento de risco previsto acontecer (seção 12). Não é folga de pacote. A distribuição é **proposta** [confirmar].
-
-| Evento | Risco | Reserva (h) | Custo (R$) |
-|--------|-------|:-----------:|-----------:|
-| Leitor de CSV falha em layouts diferentes ou gera falsos positivos e exige retrabalho em 1.3.5/1.4.5 | R1 | 8 | 80 |
-| Integrante indisponível e cobertura por outro integrante | R3 | 6 | 60 |
-| Dados sensíveis ou reais usados indevidamente, exigindo correção de armazenamento e descarte | R5 | 3 | 30 |
-| Mudança de requisito aprovada pelo patrocinador, de pequeno porte | R6 | 3 | 30 |
-| Integração tardia (1.5.1) revela incompatibilidade entre módulos e exige retrabalho | R7 | 3 | 30 |
-| **Total** | | **23** | **230** |
-
-Os riscos R2 (capacidade) e R4 (back-end real) **não têm contingência**: o tamanho deles supera os 23 h e dependem de decisão do patrocinador (seção 12.3).
+A reserva de referência é de 14 h (R$ 140,00), correspondente a 10% das 138 h de trabalho estimadas no Business Case. A alocação por risco não foi aprovada e permanece pendente. A reserva não é folga de pacote e só poderá ser consumida mediante registro e autorização conforme o controle de mudanças. A alocação anterior de 23 h por risco não integra a referência desta revisão.
 
 ## 7.6 Carga de Trabalho × Capacidade
 
-Dedicação informada: 4 h por semana por pessoa. O Dicionário usa 9 semanas (252 h no total); o calendário de 05/10 a 11/12 tem 10 semanas (Anexo A, D8). A tabela usa 9 semanas, como o Dicionário. Pacotes compartilhados são divididos igualmente entre os responsáveis listados; 1.6.1 é dividido meio a meio entre gerência e desenvolvimento; 1.3.4 e 1.4.4 (Tetos) estão atribuídos a Thiago na RAM proposta (seção 8.2).
-
-| Grupo / pessoa | Esforço dos pacotes (h) | Capacidade, 9 semanas (h) | Ocupação |
-|----------------|:-----------------------:|:-------------------------:|:--------:|
-| Ronald | 70,3 | 36 | 195% |
-| Rodrigo | 57,3 | 36 | 159% |
-| Thiago | 64,3 | 36 | 179% |
-| **Desenvolvimento (3)** | **192** | **108** | **178%** |
-| Gerência (4, 9 h cada) | 36 | 144 | 25% |
-| **Total** | **228** | **252** | **90%** |
-
-**Leitura.** O total (228 h contra 252 h) parece caber, e é assim que o Dicionário o apresenta, mas **a carga está concentrada nos três desenvolvedores**: 192 h contra 108 h de capacidade. Para fechar a conta sem mexer em escopo ou prazo, cada desenvolvedor precisaria dedicar cerca de **7,1 h por semana** (192 ÷ 3 ÷ 9), ou 6,4 h se forem 10 semanas, e não 4 h. Ao mesmo tempo, a gerência usa cerca de um quarto da sua capacidade. Esse é o principal risco do plano (R2, seção 12) e exige decisão do patrocinador (D4).
+A premissa documental disponível é de 4 h por semana por pessoa. A decomposição anterior de 228 h por pacote e sua distribuição entre desenvolvimento e gerência não foi ratificada; por isso, os percentuais de ocupação calculados a partir dela foram retirados como indicador de baseline. Também há divergência entre 9 semanas de capacidade no Dicionário e o intervalo de 05/10 a 11/12 no cronograma. Sem alocação aprovada e apontamento de horas realizadas, a capacidade por pessoa e o esforço restante não podem ser afirmados nesta revisão.
 
 ---
 
@@ -462,7 +445,7 @@ Dedicação informada: 4 h por semana por pessoa. O Dicionário usa 9 semanas (2
 | Tipo | Recurso | Observação |
 |------|---------|------------|
 | Humano | 3 desenvolvedores (Ronald, Rodrigo, Thiago) e 4 gerentes (Davi, João, Michael, Vinicius) | 4 h por semana por pessoa. Matheus não integra o desenvolvimento (P9). |
-| Virtual | Repositório GitHub; React 19, Vite, TypeScript, Tailwind, react-router-dom, react-hook-form, zod, react-query; `json-server` e `db.json`; Vercel Hobby e Supabase Free (cenário acadêmico) | Custo zero (P5). O uso de Vercel e Supabase só se confirma se D1 exigir back-end real. |
+| Virtual | Repositório GitHub; frontend React 19/Vite/TypeScript/Tailwind; API Express/TypeScript; Prisma e PostgreSQL em Docker; pacote `shared` com validações e constantes | Sem evidência de hospedagem de produção; a implantação e seus custos precisam de decisão própria. |
 | Dados | Extratos de teste sintéticos em CSV (3 ou mais layouts) | Sem dados reais de usuários (R5). |
 | Físico | Dispositivos para testes em celular | Dos próprios integrantes. |
 
@@ -470,7 +453,7 @@ Dedicação informada: 4 h por semana por pessoa. O Dicionário usa 9 semanas (2
 
 **A** = presta contas pelo pacote (exatamente uma pessoa ou grupo por pacote); **R** = executa; **A/R** = presta contas e executa; **C** = consultado; **I** = informado; **V** = valida e aceita (patrocinador).
 
-> A coluna de responsável do Dicionário foi respeitada. Onde o Dicionário lista mais de uma pessoa, ou "Equipe de desenvolvimento" (1.3.4 e 1.4.4), a escolha de quem **presta contas (A)** é **proposta** do Plano [confirmar]. A atribuição de Tetos a Thiago equilibra a carga (seção 7.6), pois o integrante que cuidava de Tetos na versão anterior saiu da equipe. Na gerência, o Dicionário só indica "Gerência"; a divisão nominal é proposta.
+> A coluna de responsável do Dicionário foi respeitada. Onde o Dicionário lista mais de uma pessoa, ou "Equipe de desenvolvimento" (1.3.4 e 1.4.4), a escolha de quem **presta contas (A)** é **proposta** do Plano [confirmar]. A atribuição de Tetos a Thiago é uma proposta, não uma alocação aprovada; o integrante que cuidava de Tetos na versão anterior saiu da equipe. Na gerência, o Dicionário só indica "Gerência"; a divisão nominal é proposta.
 
 | Pacote | Ronald | Rodrigo | Thiago | Gerência | Patrocinador |
 |--------|:------:|:-------:|:------:|:--------:|:------------:|
@@ -525,7 +508,7 @@ A classificação de poder, interesse e impacto define a estratégia (seção 10
 
 | Parte interessada | Estratégia | Ações | Responsável (proposta) |
 |-------------------|------------|-------|------------------------|
-| Patrocinador | **Gerenciar de perto** | Relatório em cada marco (1, 2 e 3); demonstração nos marcos 2 e 3; decisões D1 a D4 até 13/10; aprova mudanças de escopo, prazo e esforço e o uso de contingência. | Gerência (Davi) |
+| Patrocinador | **Gerenciar de perto** | Relatório por marco; ratificação das decisões pendentes de escopo, cronograma e esforço; aprovação de mudanças e do uso de contingência. | Gerência (Davi) |
 | Gerência | **Gerenciar de perto** | Reunião semanal; acompanhamento no GitHub; revisão de riscos e do esforço realizado. | Gerência (João) |
 | Equipe de desenvolvimento | **Gerenciar de perto** | Reunião semanal; quadro de tarefas no GitHub; relato de horas por pacote; cobertura entre pares. | Gerência (João) |
 | Usuários finais | **Informar e consultar** | Teste com 5 usuários-alvo no pacote 1.5.2 para o critério O3 (4 de 5 encontram o total mensal e a projeção anual em até 30 s). | Thiago, com apoio da gerência |
@@ -545,7 +528,7 @@ Cada comunicação tem público, conteúdo, ritmo e dono. O que não está na ta
 | Atualização do GitHub | Gerência e desenvolvimento | Commits, issues e marcos espelhando os pacotes da EAP | Contínua | GitHub | Cada responsável (A) |
 | Revisão do cronograma e do caminho crítico | Gerência e desenvolvimento | Desvio de prazo e de esforço | Semanal | Reunião da equipe | Gerência (Vinicius) |
 | Relatório de status | Patrocinador | Síntese: marcos, desvios, riscos e esforço realizado × orçado | Marcos 1, 2 e 3 e quando houver gatilho de risco | Documento no GitHub | Gerência (Davi) |
-| Demonstração do sistema | Patrocinador | Funcionalidades prontas | Marco 2 (17/11) e Marco 3 (11/12) | Demonstração ao vivo | Ronald |
+| Demonstração do sistema | Patrocinador | Funcionalidades prontas | Marco 2 (data proposta já transcorrida) e Marco 3 (data proposta 11/12) | Demonstração ao vivo | Ronald |
 | Validação com usuários | Usuários (externa) | Roteiro de aceite (critério O3) | Uma vez, em 1.5.2 (25/11 a 03/12) | Sessão de teste | Thiago |
 | Pedido de mudança | Patrocinador | Impacto em escopo, prazo e esforço | Sob demanda | Registro de mudança no GitHub | Quem propõe |
 | Alerta de risco | Patrocinador | Gatilho de risco atingido | Imediato | Mensagem direta | Dono do risco |
@@ -568,25 +551,22 @@ Cada risco é escrito como **causa → evento → consequência**.
 
 | ID | Risco (causa → evento → consequência) | Origem | P | I | Nível | Resposta | Dono | Reserva / gatilho |
 |----|---------------------------------------|--------|:-:|:-:|:-----:|----------|------|-------------------|
-| **R1** | Como os bancos exportam CSV com layouts e descrições diferentes (e o OFX não está implementado), o leitor pode falhar ou gerar falsos positivos, atrasando 1.3.5 e 1.4.5 (caminho crítico) e a entrega final. | Dicionário (1.3.5, 1.4.5: "falha na importação"); P1, P7 | 3 | 3 | **9 (alto)** | **Mitigar:** construir o leitor primeiro, com amostras de pelo menos 3 layouts; documentar os layouts suportados; manter a confirmação em lote do usuário como proteção contra falsos positivos. | Rodrigo | 8 h. Gatilho: em **27/10**, o leitor ainda não detecta as assinaturas do extrato de teste ou falha em mais de 1 das 3 amostras. |
-| **R2** | Como os 3 desenvolvedores têm 108 h de capacidade (4 h por semana, 9 semanas) e os pacotes pedem 192 h, a carga fica em 178% e o cronograma não se sustenta com 4 h por semana. | Dicionário (seções 3 e 4); BC (capacidade limitada, atraso no desenvolvimento) | 3 | 3 | **9 (alto)** | **Escalar ao patrocinador (D4)** e escolher entre: (a) aumentar a dedicação dos desenvolvedores para cerca de 7 h por semana; (b) realocar à gerência o trabalho que não é código (matrizes, checklists e evidências de teste, tutorial, documentação); (c) cortar escopo por prioridade (seção 2.2) com aprovação; (d) rever a data final. | Gerência (João) | Sem contingência (o desvio é de ~84 h). Gatilho: o **primeiro status semanal (13/10)** já mostra mais de 4 h por semana por desenvolvedor. |
-| **R3** | Como a equipe é pequena, tem outras disciplinas e já perdeu um integrante, a ausência de mais um pode deixar um módulo sem dono e atrasar o pacote. | BC (ausência de integrantes; baixa participação); P9 | 2 | 3 | **6 (alto)** | **Mitigar:** cobertura entre pares (seção 8.2); tarefas no GitHub com histórico; reunião semanal para antecipar conflitos de agenda. Se não houver cobertura, redistribuir ou replanejar com o patrocinador. | Gerência (João) | 6 h. Gatilho: integrante indisponível por mais de 3 DU seguidos. |
-| **R4** | Como o Business Case prevê back-end real, banco e autenticação segura (O1) e o Dicionário planeja tudo em `json-server` com autenticação simulada, o sistema pode terminar sem o back-end que o objetivo O1 pressupõe, ou o patrocinador pode exigi-lo tarde. | BC (seções 1, 4, 10); Dicionário (1.4.x, 1.5.1); P6 | 2 | 3 | **6 (alto)** | **Evitar:** decidir **D1** até 13/10. Se a decisão for back-end real, abrir mudança com nova linha de base de esforço e prazo; a equipe ainda não comprovou o back-end real (BC, seção 10). | Rodrigo | Sem contingência. Gatilho: D1 não decidida até 13/10, ou pedido de back-end real fora da linha de base. |
-| **R5** | Como o extrato bancário contém dados financeiros pessoais, o uso de dados reais ou o armazenamento de lançamentos desnecessários pode expor a privacidade do usuário e exigir retrabalho. | BC (exposição de dados financeiros) | 1 | 3 | **3 (médio)** | **Mitigar:** desenvolver e testar apenas com extratos sintéticos; permitir o descarte de lançamentos (UC16); guardar só o necessário para a detecção; isolamento por usuário e testes de segurança em 1.4.2 e 1.5.2 quando houver back-end real. | Rodrigo | 3 h. Gatilho: dados reais usados em teste ou demonstração. |
-| **R6** | Como o escopo ainda tem pendências (UC05, UC07, UC08, UC15, UC16, OFX) e a mudança de requisitos é provável, decisões tardias podem alterar pacotes já em andamento. | BC (mudanças nos requisitos, probabilidade alta); Dicionário (todos os pacotes) | 3 | 2 | **6 (alto)** | **Mitigar:** decidir D2 e D3 até 13/10; toda inclusão passa pelo controle de mudanças com aprovação do patrocinador (exclusões da seção 2.4). | Gerência (Vinicius) | 3 h. Gatilho: pedido de funcionalidade fora da EAP ou decisão de UC pendente após 13/10. |
-| **R7** | Como a integração (1.5.1) só começa em 18/11 e os módulos são desenvolvidos em paralelo sobre o mesmo modelo de dados, incompatibilidades e atrasos de módulo aparecem tarde e deixam 3 semanas para integrar, testar e ajustar. | Dicionário (1.5.1: atraso, mudança); BC (atraso no desenvolvimento); P3, P4 | 2 | 2 | **4 (médio)** | **Mitigar:** congelar o modelo em 1.4.1 (12/10); mudanças só por registro de mudança; integração frequente na branch principal em vez de esperar 1.5.1. | Ronald | 3 h. Gatilho: atraso acima de 3 DU em pacote do caminho crítico, ou mudança de esquema após 12/10. |
+| **R1** | Como os bancos exportam CSV com layouts e descrições diferentes (e o OFX não está implementado), o leitor pode falhar ou gerar falsos positivos, comprometendo a validação da importação. | Dicionário (1.3.5, 1.4.5); P1, P7 | 3 | 3 | **9 (alto)** | **Mitigar:** testar com amostras sintéticas, documentar layouts suportados e manter confirmação do usuário como proteção contra falsos positivos. | Rodrigo | Alocação de contingência pendente. Gatilho: CSV de teste não reconhecido ou resultados incorretos. |
+| **R2** | A estimativa total de 152 h não está distribuída por pacote ou pessoa e não há apontamento de horas realizadas; não é possível verificar capacidade, esforço restante ou desvio individual. | Business Case, seção 8; Dicionário, seções 3 e 4 | 3 | 3 | **9 (alto)** | **Escalar ao patrocinador (D4):** aprovar alocação por pacote/pessoa, confirmar a dedicação disponível e iniciar o registro de horas; então revisar prazo e esforço restante. | Gerência | Alocação e reserva por risco pendentes. Gatilho: qualquer decisão de esforço/prazo baseada na estimativa anterior de 228 h. |
+| **R3** | Como a equipe é pequena, tem outras disciplinas e já perdeu um integrante, a ausência de mais um pode deixar um módulo sem dono e atrasar o pacote. | BC (ausência de integrantes; baixa participação); P9 | 2 | 3 | **6 (alto)** | **Mitigar:** cobertura entre pares (seção 8.2); tarefas no GitHub com histórico; reunião semanal para antecipar conflitos de agenda. Se não houver cobertura, redistribuir ou replanejar com o patrocinador. | Gerência | Alocação de contingência pendente. Gatilho: integrante indisponível por mais de 3 DU seguidos. |
+| **R4** | O repositório já contém backend real com PostgreSQL/Prisma, mas os documentos e estimativas anteriores pressupõem `json-server`; sem formalização, os artefatos podem não refletir o escopo executado nem seus custos. | Repositório; Business Case; Dicionário (1.4.x, 1.5.1); P6 | 2 | 3 | **6 (alto)** | **Mitigar:** atualizar a documentação técnica e registrar a decisão de escopo perante o patrocinador; não declarar aceito o backend sem evidência de testes e aprovação. | Gerência e equipe de desenvolvimento | A alocação de esforço correspondente permanece pendente. Gatilho: encerramento sem aprovação da atualização de baseline. |
+| **R5** | Como o extrato bancário contém dados financeiros pessoais, o uso de dados reais ou o armazenamento de lançamentos desnecessários pode expor a privacidade do usuário e exigir retrabalho. | BC (exposição de dados financeiros) | 1 | 3 | **3 (médio)** | **Mitigar:** desenvolver e testar apenas com extratos sintéticos; guardar só o necessário para a detecção; preservar o isolamento por usuário e validar segurança. | Rodrigo | Alocação de contingência pendente. Gatilho: dados reais usados em teste ou demonstração. |
+| **R6** | Seis UCs (UC05, UC07, UC08, UC12, UC15 e UC16) permanecem incompletos; sua retirada, redução ou manutenção no escopo não tem aprovação formal identificada. | Refinamento; Status Report; repositório | 3 | 2 | **6 (alto)** | **Mitigar:** manter os UCs na baseline até decisão formal do patrocinador; registrar as lacunas e atualizar critérios, prazo e esforço somente após aprovação. | Gerência | Alocação de contingência pendente. Gatilho: declaração de conclusão/aceite sem decisão sobre os seis UCs. |
+| **R7** | A integração dos módulos pode revelar incompatibilidades ou lacunas nos fluxos e comprometer testes e entrega. | Dicionário (1.5.1); BC (atraso no desenvolvimento) | 2 | 2 | **4 (médio)** | **Mitigar:** validar a integração atual, registrar falhas e atualizar o modelo por controle de mudanças. | Ronald | Alocação de contingência pendente. Gatilho: incompatibilidade ou falha de fluxo nos testes. |
 | **R8** | Como a gerência e o desenvolvimento são cursos diferentes e a gerência tem pouca carga atribuída, falhas de comunicação ou baixa participação podem esconder desvios até o Marco 2. | BC (comunicação; baixa participação); Dicionário (1.1.2) | 2 | 2 | **4 (médio)** | **Escalar:** alertar o patrocinador; reunião semanal com horas realizadas por pacote; status no GitHub. | Gerência (João) | Sem contingência. Gatilho: duas reuniões semanais seguidas sem presença de um responsável (A). |
 | **R9** | Como as páginas de cancelamento pertencem aos provedores, um link pode mudar ou sair do ar e levar o usuário a uma página inexistente. | Plano v2.0 | 2 | 1 | **2 (baixo)** | **Mitigar / aceitar:** curadoria dos links pelo administrador (UC07), data da última verificação registrada e orientações escritas como alternativa. | Thiago | Sem contingência. Gatilho: link inválido na verificação de 1.5.2. |
-| **O1** *(oportunidade)* | Como o front-end já cobre 13 dos 18 casos de uso e o protótipo de 7 telas está pronto, componentes (cartões, barras de progresso, formulários) podem ser reaproveitados entre os módulos, reduzindo o esforço de 1.3.2 a 1.3.4. | BC (estado atual); Dicionário (1.3.1) | 2 | 2 | **4 (médio)** | **Explorar:** criar a biblioteca de componentes em 1.3.1 e reutilizá-la nos módulos. | Ronald | Ganho: possível folga adicional em 1.3.2 a 1.3.4. |
+| **O1** *(oportunidade)* | A interface e a API já contêm módulos reutilizáveis de assinaturas, orçamento e autenticação; isso pode apoiar a conclusão dos testes e da documentação. | Repositório; README | 2 | 2 | **4 (médio)** | **Explorar:** validar os fluxos existentes e reutilizar componentes; contabilizar eventual ganho somente após registrar horas e evidências. | Equipe de desenvolvimento | Ganho ainda não quantificado. |
 
 **Riscos de negócio (Business Case, seção 9.2), fora da linha de base do projeto.** Baixa adoção pelos usuários, concorrência de apps financeiros genéricos, monetização indefinida e restrição de uso comercial da hospedagem gratuita **não** ameaçam a entrega acadêmica; ameaçam o retorno financeiro se houver cobrança. A resposta é a do Business Case: validar demanda e decidir a monetização só depois do Marco 3 (seção 14.3).
 
 ## 12.3 Risco Geral do Projeto e Pontos de Decisão
 
-Os pontos de maior incerteza são **R2 (capacidade)**, que já aparece nos números, e **R1 (extratos)**, no caminho crítico.
-
-- **Ponto de decisão 1, até 13/10/2026 (primeiro status semanal):** o patrocinador decide D1 (back-end), D2 (OFX), D3 (UC pendentes) e D4 (como tratar o excesso de carga dos desenvolvedores, opções a a d do risco R2).
-- **Ponto de decisão 2, em 27/10/2026:** se o leitor de CSV ainda não detectar as assinaturas do extrato de teste, o patrocinador decide entre (a) consumir a contingência de R1, (b) reduzir 1.3.5 e 1.4.5 ao que for possível com um único layout e registrar o restante como evolução futura, ou (c) replanejar a data de entrega.
+Os pontos de maior incerteza são **R2 (alocação do esforço)** e **R6 (seis UCs incompletos)**. Os prazos originalmente propostos para as decisões (13/10 e 27/10/2026) já passaram. Não há evidência suficiente neste plano para declarar essas decisões ou os marcos como aprovados/concluídos; o Anexo A registra o estado documental desta revisão.
 
 ---
 
@@ -598,7 +578,7 @@ Os pontos de maior incerteza são **R2 (capacidade)**, que já aparece nos núme
 |---------------|----------|---------------------|
 | Escopo | Declaração (2.3), EAP (3) e Dicionário (4) | Patrocinador |
 | Prazo | Cronograma (5.2) e marcos (5.4) | Patrocinador |
-| Esforço e custo | 228 h de pacotes + 23 h de contingência = 251 h (R$ 2.510,00 de custo econômico; R$ 0,00 de caixa) | Patrocinador |
+| Esforço e custo | Referência agregada de 138 h de trabalho + 14 h de contingência = 152 h (R$ 1.520,00 de custo econômico hipotético; R$ 0,00 de caixa); alocação detalhada pendente | Patrocinador |
 
 Uma mudança em uma linha de base puxa as outras duas e deve ser avaliada em conjunto.
 
@@ -657,17 +637,17 @@ A decisão de **cobrar pelo SubTracker** não faz parte deste projeto. Conforme 
 
 Esta versão do plano foi revisada com apoio de IA a partir dos documentos da própria equipe (Business Case, EAP e Dicionário da EAP) e da v2.0 do plano. Todo o conteúdo deve ser revisado e validado criticamente pela equipe: premissas, estimativas, distribuição de responsabilidades, contingência e riscos são **propostas**. A IA não prioriza no lugar da equipe nem aprova o projeto.
 
-Registro de revisão (a ser preenchido pela equipe):
+As recomendações abaixo registram sugestões anteriores. As colunas de decisão permanecem vazias porque não há evidência das deliberações da equipe; a revisão atual não as converte em decisões aprovadas.
 
 | O que a IA sugeriu | Decisão da equipe (aceita, ajustada ou recusada) | Motivo |
 |--------------------|--------------------------------------------------|--------|
 | Adotar os códigos, o esforço e as datas da EAP e do Dicionário como linha de base, substituindo a EAP própria do plano v2.0 | | |
-| Trocar o orçamento de R$ 10.000,00 por esforço em horas (251 h) valorado a R$ 10,00/h, com caixa zero | | |
+| Harmonizar o total de referência em 152 h e marcar a alocação por pacote como pendente | | |
 | Remover Matheus da equipe e atribuir Tetos (1.3.4 e 1.4.4) a Thiago | | |
-| Tratar a carga dos desenvolvedores (192 h contra 108 h) como risco R2 e levar a decisão ao patrocinador | | |
+| Tratar a alocação por pessoa/pacote e o apontamento de horas como pendentes de validação | | |
 | Manter CSV como baseline de importação e deixar OFX como decisão pendente | | |
 | Explicitar relações II e TT para manter as datas do Dicionário coerentes com as dependências | | |
-| Distribuir a contingência de 23 h entre os riscos R1, R3, R5, R6 e R7 | | |
+| Manter a reserva agregada de 14 h e deixar sua alocação por risco pendente | | |
 
 ---
 
@@ -677,33 +657,35 @@ Registro de revisão (a ser preenchido pela equipe):
 
 | # | Decisão | Por que importa | Como este plano tratou | Prazo sugerido |
 |---|---------|-----------------|------------------------|----------------|
-| D1 | **Back-end do Marco 3:** `json-server` simulado (Dicionário, 1.4.x e 1.5.1) ou back-end real com banco e autenticação segura (Business Case, O1 e seção 10)? | Muda esforço, prazo e o risco de segurança. As 228 h do Dicionário pressupõem simulação. | Baseline = `json-server` (P6). Back-end real exige mudança de escopo (R4). | 13/10 |
-| D2 | **OFX:** entra ou não? | Business Case e critérios do Dicionário falam em CSV; o texto de 1.3.5 cita CSV/OFX e diz que OFX não foi implementado. | Baseline = CSV (P7). OFX fora do escopo (2.4). | 13/10 |
-| D3 | **UC05, UC07, UC08, UC15 e UC16:** implementar, ajustar ou retirar? | O Business Case informa que dependem do patrocinador; afetam 1.3.3, 1.3.5, 1.4.3 e 1.4.5. | Mantidos no escopo (UC01 a UC18), com a decisão registrada como pendente (R6). | 13/10 |
-| D4 | **Excesso de carga dos desenvolvedores:** 192 h contra 108 h. | O prazo só se sustenta com cerca de 7 h por semana por desenvolvedor. | Risco R2, com as opções a a d (aumentar horas, realocar à gerência, cortar escopo, rever data). | 13/10 |
-| D5 | **Responsável pelos Tetos** (1.3.4 e 1.4.4) e divisão nominal da gerência. | O Dicionário diz "Equipe de desenvolvimento" e "Gerência". A RAM exige um responsável (A) por pacote. | Proposta na seção 8.2. | 13/10 |
-| D6 | **Datas do Dicionário:** 1.2.2 termina em 10/10, depois do Marco 1 (05/10); 12/10 é feriado; 03/10 e 31/10 são sábados; várias dependências se sobrepõem às datas. | O cronograma precisa ser coerente com as dependências. | Datas mantidas; relações II e TT explicitadas (5.2). Recomenda-se ajustar o Dicionário. | Antes do Marco 1 |
-| D7 | **Custo do Business Case:** 152 h e R$ 1.520,00 contra 251 h e R$ 2.510,00. | O4, o VPL, o payback e o ponto de equilíbrio dependem do investimento. | Plano usa 251 h (7.4). Business Case precisa ser recalculado. | Antes do Marco 1 |
-| D8 | **Semanas de capacidade:** o Dicionário usa 9; o calendário de 05/10 a 11/12 tem 10. | 10 semanas daria 120 h aos desenvolvedores e 280 h no total. | Plano segue o Dicionário (9 semanas). | 13/10 |
-| D9 | **Data-limite oficial da entrega** e quem é o gerente de referência do projeto. | O plano não tem reserva de prazo e a RAM usa "Gerência" como grupo. | Marco 3 em 11/12; divisão nominal proposta. | 13/10 |
+| D1 | **Back-end:** o repositório consultado já contém API Express, Prisma e PostgreSQL. | A implementação existe, mas diverge da premissa antiga de `json-server`; a aprovação de mudança e a estimativa de esforço não estão documentadas. | Fato técnico registrado; formalização de escopo, testes e aceite permanecem pendentes. | Prazo original 13/10 vencido |
+| D2 | **OFX:** entra ou não? | Business Case e critérios do Dicionário falam em CSV; o texto de 1.3.5 cita CSV/OFX e diz que OFX não foi implementado. | Baseline = CSV (P7). OFX fora do escopo (2.4). | Prazo original 13/10 vencido |
+| D3 | **UC05, UC07, UC08, UC12, UC15 e UC16:** implementar, reduzir ou retirar? | Permanecem incompletos na inspeção estática do repositório; nenhum aceite ou mudança formal foi localizado. | Mantidos na baseline até decisão formal do patrocinador; cobertura observada registrada na EAP e no Business Case. | Prazo original 13/10 vencido |
+| D4 | **Alocação do esforço e capacidade:** 152 h agregadas, sem divisão aprovada por pacote/pessoa e sem apontamento de horas realizadas. | Não é possível confirmar carga individual, esforço restante ou adequação do cronograma. | A alocação e o registro de horas permanecem pendentes; não usar as distribuições anteriores de 192 h/108 h como dados atuais. | Prazo original 13/10 vencido |
+| D5 | **Responsável pelos Tetos** (1.3.4 e 1.4.4) e divisão nominal da gerência. | O Dicionário diz "Equipe de desenvolvimento" e "Gerência". A RAM exige um responsável (A) por pacote. | Proposta na seção 8.2, sem ratificação. | Prazo original 13/10 vencido |
+| D6 | **Datas do Dicionário:** 1.2.2 termina em 10/10, depois do Marco 1 (05/10); 12/10 é feriado; 03/10 e 31/10 são sábados; várias dependências se sobrepõem às datas. | O cronograma precisa ser coerente com as dependências. | Datas mantidas como históricas; relações II e TT explicitadas (5.2). A revisão do cronograma permanece pendente. | Marco 1 original já transcorrido |
+| D7 | **Custo do Business Case:** 152 h agregadas contra a decomposição anterior de 251 h. | O total e a alocação por pacote precisam ser distinguidos para evitar somar estimativas não ratificadas. | Esta revisão harmoniza o total em 152 h/R$ 1.520,00; a distribuição por pacote/risco e a aprovação formal do patrocinador continuam pendentes. | Registrado nesta revisão |
+| D8 | **Semanas de capacidade:** o Dicionário usa 9; o calendário de 05/10 a 11/12 atravessa 10 semanas. | A capacidade nominal depende de calendário, disponibilidade e alocação confirmados; não deve ser inferida apenas pela duração. | Divergência não resolvida; capacidade por pessoa e período permanece pendente. | Prazo original 13/10 vencido |
+| D9 | **Data-limite oficial da entrega** e ratificação do replanejamento. | O Termo original informa Marco 2 em 06/10 e Marco 3 sem data completa; o Plano propõe Marco 2 em 17/11 e Marco 3 em 07–11/12. | As datas do Plano são tratadas como proposta; não há aprovação formal registrada. | Prazo original 13/10 vencido |
 
-## A.2 Ajustes recomendados nos outros documentos
+## A.2 Atualizações realizadas nos outros documentos
 
-| Documento | Ajuste recomendado |
+| Documento | Alinhamento realizado |
 |-----------|--------------------|
-| **Business Case** | (1) Alinhar o esforço de 138 h e 14 h à versão do Dicionário adotada; as referências "versão 3.0" e "pacote 1.3.7" não existem no Dicionário v2.0. (2) Recalcular investimento, VPL, payback e ponto de equilíbrio (seções 1, 8 e 9). (3) Rever O4. (4) Deixar claro se O1 exige back-end real (D1). (5) A seção 5 remete a "`EAP.md`, seção 4" para o estado dos UCs; a EAP em vigor não tem essa seção. |
-| **Dicionário da EAP** | (1) Corrigir datas e dependências (D6). (2) Informar a divisão de horas entre gerência e desenvolvimento e comparar a capacidade por papel (D4). (3) Nomear o responsável por 1.3.4 e 1.4.4 (D5). (4) Esclarecer OFX em 1.3.5 e 1.4.5 (D2). (5) Corrigir erros de digitação: "API de associações" (deveria ser assinaturas) em 1.4.2 e "repostadas" em 1.6.1. |
-| **EAP** | (1) Resolver a duplicidade de UC17 e UC18 entre 1.3.2, 1.3.3 e 1.3.6 (seção 2.2). (2) Preencher o registro de uso de IA (decisões do grupo estão em branco). |
+| **Business Case** | Estado do repositório e cobertura funcional observada atualizados; 152 h mantidas como total agregado de referência, com alocação detalhada pendente. |
+| **Dicionário da EAP** | Recursos e arquitetura alinhados ao repositório; estimativas individualizadas de 228 h identificadas como não ratificadas; decomposição do total de 152 h mantida pendente. |
+| **EAP** | Estado observado dos UCs registrado; decisões de uso de IA sem evidência da equipe mantidas como pendentes. |
 
 ---
 
 # Anexo B. Registro de alterações em relação à v2.0
 
+Este anexo descreve alterações históricas da v2.0; referências a `json-server`, back-end simulado e 13 de 18 UCs representam o estado documentado naquela versão, não o repositório observado nesta revisão.
+
 | Seção | Alteração | Motivo (documento de origem) |
 |-------|-----------|------------------------------|
 | Cabeçalho, 8, 9, 10, 11 | Equipe redefinida: patrocinador Diogo Silveira Mendonça; gerência com 4 pessoas; 3 desenvolvedores. Matheus removido. | Business Case; Dicionário, seção 5 |
-| 1.2, 2 | Importação de extrato passa a ser CSV; OFX vira decisão pendente. Estado atual inclui 13 de 18 UCs, `json-server` e autenticação simulada. | Business Case, seções 1 e 5; Dicionário, 1.3.5 e 1.4.5 |
-| 1.4 | Premissas reescritas (extratos CSV, 4 h por semana, back-end simulado, calendário) com fonte. | Dicionário; Business Case |
+| 1.2, 2 | Importação de extrato passa a ser CSV; OFX vira decisão pendente. O estado descrito na v2.0 incluía 13 de 18 UCs, `json-server` e autenticação simulada. | Business Case, seções 1 e 5; Dicionário, 1.3.5 e 1.4.5 |
+| 1.4 | Premissas reescritas na v2.0 (extratos CSV, 4 h por semana, back-end simulado, calendário) com fonte. | Dicionário; Business Case |
 | 2.2 | Requisitos ligados a objetivos O1 a O3 e a pacotes da EAP; nota sobre UC17 e UC18 duplicados. | Business Case, seção 4; EAP |
 | 2.4, 2.5 | Exclusões ampliadas (cartões, sincronização, Cobrança, monetização); critérios de aceite agora verificam O1 a O4 (80% de reconhecimento, 5 usuários em 30 s). | Business Case, seções 4 e 5; Dicionário |
 | 3, 4 | EAP própria (pacotes 1.1 a 6.2) **substituída** pela EAP oficial (20 pacotes, códigos 1.1.1 a 1.6.1). Dicionário do plano substituído por resumo que remete ao Dicionário oficial. | EAP; Dicionário |
@@ -713,3 +695,4 @@ Registro de revisão (a ser preenchido pela equipe):
 | 8.2 | RAM refeita com os responsáveis do Dicionário e carga por pessoa; cobertura entre pares redesenhada para 3 desenvolvedores. | Dicionário; EAP |
 | 12 | Riscos reorganizados: incluídos capacidade (R2), back-end real (R4), mudança de requisitos (R6), comunicação (R8); riscos de negócio do Business Case identificados à parte. Contingência de R$ 1.000,00 trocada por 23 h. | Business Case, seção 9.2; Dicionário |
 | 13, 14 | Linhas de base, indicadores e encerramento ajustados; decisão pós-projeto de monetização incluída. | Business Case, seção 11 |
+| 1.2, 4, 7, 8, 12, 13 e Anexo A | Estado do repositório atualizado para API Express/Prisma/PostgreSQL; total agregado harmonizado em 152 h; alocação detalhada e aprovações não comprovadas marcadas como pendentes; datas planejadas distinguidas de aceite. | Repositório consultado em 28/11/2026; decisão para esta revisão |
