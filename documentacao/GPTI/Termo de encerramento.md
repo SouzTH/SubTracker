@@ -9,7 +9,8 @@
 | Revisão | 29/11/2026 |
 | Linha de base documental | Plano do Projeto v3.1, EAP revisada em 28/11/2026 e Dicionário da EAP v2.1 |
 | Repositório | SouzTH/SubTracker |
-| Versão analisada | commit `30ec3da` (`Alinhamento dos documentos de GPTI`) |
+| Versões analisadas | Status Reports 1, 2 e 3; plano, EAP e repositório em 29/11/2026 |
+| Revisão do repositório | commit `30ec3da` (`Alinhamento dos documentos de GPTI`) |
 
 ## 1. Objetivo deste termo
 
@@ -92,44 +93,59 @@ Foi criada a tela de relatório financeiro. Não foi localizado commit específi
 
 ### 6.1 Método utilizado
 
-Os commits do repositório não registram duração real de trabalho: não há horas de início e término em cada commit. Por isso, o tempo abaixo é uma **estimativa baseada no histórico**, não apontamento oficial.
+Os commits não registram horas trabalhadas nem duração entre início e término. Portanto, este documento não atribui uma hora por commit como apontamento real. As horas abaixo vêm dos relatos documentados nos Status Reports 2 e 3 e das linhas-base dos documentos GPTI.
 
-Foram considerados:
+### 6.2 Baselines documentais
 
-- commits não exclusivamente de documentação GPTI;
-- commits no diretório `frontend/` como evidência principal da equipe de web;
-- atribuição por assunto do commit e área alterada;
-- uma unidade de esforço estimada de **1 hora por commit funcional**;
-- separação de commits exclusivos de backend e commits exclusivos de documentação.
+| Referência | Trabalho | Contingência | Total |
+|---|---:|---:|---:|
+| Linha de base histórica anterior (Dicionário/Plano) | 228 h | 23 h | 251 h |
+| Linha de base agregada adotada pela revisão atual | 138 h | 14 h | 152 h |
+| Status Report 2, custo realizado parcial | — | — | 14 h confirmadas em relatos |
+| Status Report 3, custo realizado parcial | — | — | 35,5 h confirmadas em relatos de 3 desenvolvedores |
 
-Commits que tiveram assunto amplo e puderam servir a mais de um pacote foram classificados pelo propósito principal, evitando soma duplicada.
+A baseline agregada atual é de **138 h de trabalho + 14 h de contingência = 152 h**. A decomposição anterior de 228 h + 23 h permanece apenas como referência histórica não ratificada.
 
-### 6.2 Estimativa por pacote
+### 6.3 Horas relatadas por pessoa
 
-| Pacote | Commits considerados | Estimativa | Evidência principal |
-|---|---:|---:|---|
-| 1.3.1 Estrutura de front-end e rotas | 5 | 5 h | `8a484b3`, `fa23c10`, `ebe930b`, `266b895`, `121b6ed` |
-| 1.3.2 Assinaturas e dashboard | 6 | 6 h | `dfb9420`, `19774b4`, `dd1f287`, `53b4d62`, `4f3212e`, `ce908c6` |
-| 1.3.3 Serviços e cancelamento | 0 identificáveis | 0 h | Nenhum commit front-end específico localizado |
-| 1.3.4 Tetos e consumo orçamentário | 0 identificáveis | 0 h | Nenhum commit específico localizado |
-| 1.3.5 Extratos, histórico e conciliação | 2 | 2 h | `1bce692`, `3901965` |
-| 1.3.6 Relatório e tutorial | 1 identificável | 1 h | Tela de relatório incluída no conjunto inicial e posterior de telas |
-| Funcionalidades extras de autenticação | 2 | 2 h | `121b6ed`, `11dbc92` |
-| Ajustes transversais de interface/API | 3 | 3 h | `ce908c6`, `11dbc92`, `4e366fa` |
-| **Total estimado por este método** | **19 atribuições** | **19 h** | Não é apontamento real; atribuições transversais foram mantidas separadas |
+| Pessoa | Relato consolidado no SR2/SR3 | Situação |
+|---|---:|---|
+| Ronald | 11,5 h | 6 h (19 a 23/10) + aproximadamente 5,5 h (10 a 13/11) |
+| Rodrigo | 10 h | Relato aproximado em quatro semanas, sem divisão por semana |
+| Thiago | 14 h | 8 h até 02/11 + 6 h na semana de 03 a 09/11 |
+| Davi | NI | Nenhuma hora apontada |
+| João | NI | Nenhuma hora apontada |
+| Michael | NI | Nenhuma hora apontada |
+| Vinicius | NI | Nenhuma hora apontada |
+| **Total parcial** | **35,5 h** | Apenas 3 das 7 pessoas |
 
-As 19 atribuições não representam um total oficial de horas individuais. Os commits foram classificados por finalidade principal, sem duplicar um mesmo commit entre pacotes da EAP; ajustes transversais permanecem separados das lacunas dos pacotes.
+O valor de 35,5 h é o **custo realizado parcial registrado nos reports**. Não representa o total de horas efetivamente trabalhadas no projeto.
 
-### 6.3 Resultado agregado
+### 6.4 Horas por atividade e funcionalidade
 
-- período observado da implementação front-end: **09/09/2026 a 22/11/2026**;
-- quantidade de commits encontrados no diretório `frontend/`: **18**, incluindo ajustes e autenticação;
-- esforço estimado distribuído nos pacotes: **14 h**;
-- esforço adicional estimado em autenticação e ajustes transversais: **5 h**;
-- esforço não contabilizado como trabalho concluído: **0 h comprovados em 1.3.3 e 1.3.4**;
-- estimativa total adotada neste termo: **19 h de trabalho web**.
+| Área / pacote | Horas documentadas | Observação |
+|---|---:|---|
+| 1.4.1 Estrutura da API e banco | Aproximadamente 25,5 h | Ronald e Thiago; alocação não foi ratificada pelo responsável nominal Rodrigo |
+| 1.5.1 Integração front-end/API | Aproximadamente 10 h atribuídas a Rodrigo | Validação e atribuição final pendentes |
+| 1.1.1 Documentação e acompanhamento | 16 h registradas na tabela de VA do SR3 | Fonte e responsável não demonstrados; não entra no CR parcial de 35,5 h sem confirmação |
+| 1.1.2 Monitoramento e comunicação | 20 h registradas na tabela de VA do SR3 | Fonte e responsável não demonstrados; não entra no CR parcial de 35,5 h sem confirmação |
+| 1.3.x Front-end | Sem apontamento completo por integrante | Apenas o histórico de commits pode sustentar a execução |
+| Demais pacotes | NI | Sem relato suficiente por pacote |
 
-Esses valores não equivalem ao apontamento do cronograma, às horas planejadas no Dicionário nem à duração efetiva. O Dicionário registra estimativas planejadas por pacote, mas não apresentou ratificação ou apontamento real da equipe.
+Os relatos de Ronald e Thiago foram reconstituídos após as semanas trabalhadas e podem conter dupla contagem ou alocação incorreta entre pacotes. Por isso, a distribuição acima é indicativa e depende de confirmação da equipe.
+
+### 6.5 Evidência de commits por funcionalidade
+
+Os commits comprovam a existência de trabalho, mas não o tempo efetivamente gasto:
+
+| Funcionalidade | Evidência de commit |
+|---|---|
+| Estrutura e navegação web | `8a484b3`, `fa23c10`, `ebe930b`, `266b895`, `11dbc92`, `4e366fa` |
+| Assinaturas e dashboard | `dfb9420`, `19774b4`, `dd1f287`, `53b4d62`, `3901965`, `4f3212e`, `ce908c6` |
+| Extratos no front-end | `1bce692`, `3901965`, `53b4d62` |
+| API e autenticação | `ede571b`, `c2ce5af`, `b957d0a`, `121b6ed`, `8bebc15`, `bf8689f`, `7db0225` |
+| Integração front-end/API | `4f3212e`, `ce908c6`, `11dbc92` |
+
 
 ## 7. Entregas não concluídas
 
@@ -144,20 +160,30 @@ Os seguintes itens permanecem fora de um encerramento integral:
 - rejeição clara de CSV incompatível, PDF e arquivo vazio;
 - reteste independente da versão corrigida e evidência formal de aceite.
 
-## 8. Conclusão
+## 8. Situação geral do projeto
+
+O estado atual, em 29/11/2026, contém frontend React/Vite/TypeScript, API Express/TypeScript, Prisma e PostgreSQL. Isso representa avanço em relação ao front-end histórico testado no SR1 e às premissas antigas de `json-server`.
+
+## 9. Lições aprendidas
+
+Durante o projeto, a equipe aprendeu a gerenciar outras equipes e a compreender que liderança envolve coordenação, acompanhamento das atividades, distribuição de responsabilidades e apoio à tomada de decisões. Também desenvolveu noções de comunicação em diferentes contextos, aprendendo a manter alinhamento entre desenvolvimento, gerência e patrocinador por meio de reuniões, relatos, registros e feedback.
+
+A experiência reforçou a importância de documentar os fatos, as decisões, as horas trabalhadas, as mudanças de escopo e os resultados dos testes. A ausência ou o atraso desses registros prejudicou a medição do projeto e evidenciou que o trabalho em equipe depende de participação ativa, organização de informações e integração contínua. Ao final, a equipe reconheceu que comunicação clara, documentação consistente e colaboração entre os integrantes são fundamentais para gerenciar o projeto e evitar divergências.
+
+## 10. Conclusão
 
 A equipe web entregou estrutura navegável, telas de assinatura, painel, relatório, tetos em parte da implementação, importação de CSV e integração com API. Contudo, os pacotes 1.3.3, 1.3.4, 1.3.5 e 1.3.6 não possuem evidência suficiente para aceite integral segundo os critérios do Dicionário da EAP.
 
-O Status Report 1 recomendava não aceitar cinco dos seis pacotes no corte histórico. A situação atual exige verificação funcional independente antes de qualquer aceite formal. Portanto, o encerramento desta versão é:
+Os Status Reports 1, 2 e 3 mostram progresso parcial, mas também falta de retestes, decisões formais, apontamento completo e controle das mudanças. Portanto, o encerramento desta versão é:
 
 - **encerrado como trabalho técnico registrado**;
 - **não encerrado como pacote formalmente aceito**;
-- **pendente de correções, reteste e decisão do patrocinador**.
+- **pendente de correções, reteste, confirmação das horas e decisão do patrocinador**.
 
-## 9. Aprovações
+## 11. Aprovações
 
 | Parte | Nome | Decisão | Data |
 |---|---|---|---|
 | Patrocinador | Diogo Silveira Mendonça | Pendente | |
-| Gerência do projeto | Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes | Pendente | |
-| Equipe de desenvolvimento web | Ronald Teixeira de Assis, Rodrigo Américo Nascimento D'Icarahy e Thiago Souza da Silva | Pendente | |
+| Gerência do projeto | Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes | Aprovado | 29/11/2026 |
+| Equipe de desenvolvimento web | Ronald Teixeira de Assis, Rodrigo Américo Nascimento D'Icarahy e Thiago Souza da Silva | Aprovado | 29/11/2026 |

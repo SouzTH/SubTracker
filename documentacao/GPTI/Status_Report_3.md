@@ -37,13 +37,15 @@ Monitoramento e controle: engajamento, comunicação, riscos e resposta a mudan�
 | Participação e comunicação | Não avaliada | NI (Q-16) | **VERMELHO** (0 de 6 reuniões semanais) |
 | Pacotes de front-end com critério verificado | 1 de 6 | 1 de 6 | 1 de 6 (sem reteste) |
 | Software | Marco 1, com json-server | "Inalterado desde o SR1" | **Mudou:** front-end ligado à API real e backend real na `develop` (06/11 a 15/11) |
-| VP | — | 158,2 h | 173,5 h |
+| VP | — | **165,5 h** | 173,5 h |
 | VA (mínimo comprovado) | — | 16 h | 16 h |
 | CR (parcial) | — | 14 h (2 de 7 pessoas) | 35,5 h (3 de 7 pessoas) |
 | Commits no `SubTracker` no período | 25 (até 06/10) | 5 (07/10 a 02/11) | 7 (03/11 a 15/11) |
 | Commits da gerência (`Gerencia-2026.2`) | 17 | 0 | 0 |
 | Decisões pedidas ao patrocinador | CHG-03 a CHG-05 | CHG-03 a CHG-06 e D1 a D5 | Mesmas, **sem decisão**; adiadas para a entrega final |
 | Questões abertas | Q-01 a Q-15 | Q-01 a Q-18 | Q-01 a Q-25 (nenhuma encerrada) |
+
+**Nota de retificação desta revisão.** O VP do Status Report 2 no corte de 02/11 é **165,5 h**, conforme a tabela detalhada da seção 7 do SR2; o valor comparativo anterior de 158,2 h é substituído por esta referência. As 35,5 h de CR são parciais e incluem somente Ronald, Thiago e Rodrigo. As 25,5 h atribuídas a 1.4.1 são uma estimativa provisória derivada dos relatos de Ronald e Thiago, não um apontamento ratificado. Os 16 h de 1.1.1 e 20 h de 1.1.2 constam como valor planejado/contabilizado em tabelas de valor agregado, mas não são prova de horas realizadas pela gerência.
 
 **O que melhorou:** Thiago enviou relato de horas cobrindo a semana de 03 a 09/11 (6 h) e organizou o repositório, removendo branches que não eram mais necessárias; Ronald e Rodrigo já tinham enviado relatos; os desenvolvedores têm commits recentes; o backend real passou a existir e está integrado ao front-end.
 
