@@ -82,6 +82,8 @@ flowchart TD
 - Categoria ficou como domínio-base com seed populado, e não como módulo de manutenção.
 - O histórico de cobranças permanece vinculado à Assinatura, conforme resposta do grupo.
 - A EAP foi estruturada em entregas de produto e projeto, seguindo o critério de decomposição da disciplina.
+- A divisão proposta de responsabilidades é: Ronald presta contas pelas assinaturas e pelo painel; Rodrigo pelos extratos e pela conciliação; Thiago pelos serviços e pelos tetos. A gerência responde pelos pacotes 1.1.1, 1.1.2 e 1.6.1 como bloco, e não por indivíduos até ratificação formal. Matheus Jasbick não integra a equipe de desenvolvimento.
+- Dentro da gerência, a divisão nominal proposta é Davi em 1.1.1, João em 1.1.2, Michael em 1.6.1 e Vinicius no controle de mudanças e acompanhamento do esforço. Essa divisão depende de ratificação da equipe e não altera a responsabilidade coletiva definida nesta seção.
 - O repositório consultado em 28/11/2026 contém frontend React e API Express com Prisma/PostgreSQL. A API atual cobre autenticação, assinaturas e orçamentos; catálogo de serviços e importações não têm API própria identificada.
 - Na inspeção estática, há implementação identificável de UC01–UC04, UC06, UC09–UC11, UC13, UC14, UC17 e UC18. UC05, UC07, UC08, UC12, UC15 e UC16 permanecem incompletos; essa contagem não representa teste funcional ou aceite.
 - O backend real e as telas de autenticação excedem a premissa anterior de `json-server`; não foi localizada aprovação formal da mudança de escopo. A EAP continua representando o escopo-alvo até decisão do patrocinador.

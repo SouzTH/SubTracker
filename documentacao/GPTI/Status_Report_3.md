@@ -4,6 +4,8 @@ Monitoramento e controle: engajamento, comunicação, riscos e resposta a mudan�
 
 **Como ler este relatório.** NI significa "não informado": o dado não foi fornecido ao grupo até a data de status e nenhum valor foi estimado. A linha de base vem do Plano do Projeto v4.0, da EAP e do Dicionário (v2.1). Os resultados anteriores vêm do Status Report 1 (SR1) e do Status Report 2 (SR2).
 
+**Responsabilidades.** A RAM atribui aos desenvolvedores Ronald (assinaturas/painel), Rodrigo (extratos/conciliação) e Thiago (serviços/tetos). Os pacotes 1.1.1, 1.1.2 e 1.6.1 pertencem ao bloco "Gerência"; Davi, João, Michael e Vinicius têm divisões nominais propostas no Plano, não ratificadas individualmente. Matheus não integra a equipe de desenvolvimento.
+
 ## 1. Data de status e período coberto
 
 | Item | Conteúdo |

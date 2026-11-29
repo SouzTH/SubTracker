@@ -18,6 +18,8 @@ Este documento registra o encerramento da etapa de trabalho da equipe de desenvo
 
 A avaliação é documental e técnica. O **Status Report 1**, com corte em 06/10/2026, é um registro histórico da entrega de front-end simulada e não representa o estado atual do repositório. Nenhum aceite formal foi localizado; este termo não substitui decisão do patrocinador.
 
+As equipes de gerência e de desenvolvimento aprovaram este termo de encerramento em conjunto, conforme a seção de aprovações. Essa aprovação interna não substitui a decisão final do patrocinador, que permanece pendente.
+
 ## 2. Critérios de avaliação
 
 A avaliação foi feita contra os seguintes documentos:
@@ -65,27 +67,39 @@ Os critérios de pacote são os registrados no Dicionário da EAP:
 
 ## 5. Registro de trabalhos da equipe web
 
-### 5.1 Estrutura e identidade visual
+### 5.1 Responsabilidades de produto e gerência
+
+A execução do projeto está organizada conforme a RAM do Plano do Projeto:
+
+- Ronald: Assinaturas e painel (1.3.2 e 1.4.2);
+- Rodrigo: Extratos e conciliação (1.3.5 e 1.4.5);
+- Thiago: Serviços e Tetos (1.3.3, 1.3.4, 1.4.3 e 1.4.4);
+- Gerência: documentação, monitoramento, comunicação e encerramento (1.1.1, 1.1.2 e 1.6.1);
+- Matheus Jasbick não integra a equipe de desenvolvimento.
+
+A divisão nominal da gerência é registrada como proposta do Plano: Davi em 1.1.1 e relatórios ao patrocinador; João em 1.1.2 e comunicação; Michael em 1.6.1; Vinicius no controle de mudanças e acompanhamento de esforço. Os pacotes permanecem sob responsabilidade do bloco "Gerência" até que a divisão nominal seja ratificada formalmente.
+
+### 5.2 Estrutura e identidade visual
 
 Foram criadas a estrutura React/Vite/TypeScript, navegação, layout responsivo, tela de login/cadastro, componentes compartilhados e ajustes de acessibilidade. Os commits relevantes incluem `8a484b3`, `fa23c10`, `ebe930b`, `266b895`, `4e366fa`, `11dbc92` e `ce908c6`.
 
-### 5.2 Assinaturas e dashboard
+### 5.3 Assinaturas e dashboard
 
 Foram implementadas telas e fluxos de cadastro, edição, listagem, detalhamento, pausa/reativação e exclusão, além da integração da interface com os dados. Os commits relevantes incluem `1bce692`, `dfb9420`, `19774b4`, `dd1f287`, `d14f72f`, `266b895`, `53b4d62`, `3901965`, `4f3212e`, `ce908c6`, `11dbc92` e `4e366fa`.
 
-### 5.3 Serviços e cancelamento
+### 5.4 Serviços e cancelamento
 
 Existe interface de detalhes com referência a serviços e link de cancelamento, mas não houve implementação comprovada de CRUD de catálogo nem perfil Administrador. Não foram localizados commits front-end que possam ser atribuídos exclusivamente a UC05, UC07 ou UC08.
 
-### 5.4 Tetos e consumo
+### 5.5 Tetos e consumo
 
 O repositório atual contém orçamento/teto no modelo e indicador de consumo no painel em parte da implementação. Não foi localizada evidência de commit que implemente exclusão de teto ou UC12 integral.
 
-### 5.5 Extratos e conciliação
+### 5.6 Extratos e conciliação
 
 Foi implementada a importação de extratos no front-end, análise de lançamentos e integração das telas com a API. Os commits mais diretamente relacionados são `1bce692`, `3901965`, `53b4d62` e `4f3212e`.
 
-### 5.6 Relatório
+### 5.7 Relatório
 
 Foi criada a tela de relatório financeiro. Não foi localizado commit específico de tutorial de uso ou instruções completas de cancelamento dentro da aplicação.
 
@@ -176,9 +190,10 @@ A equipe web entregou estrutura navegável, telas de assinatura, painel, relató
 
 Os Status Reports 1, 2 e 3 mostram progresso parcial, mas também falta de retestes, decisões formais, apontamento completo e controle das mudanças. Portanto, o encerramento desta versão é:
 
-- **encerrado como trabalho técnico registrado**;
-- **não encerrado como pacote formalmente aceito**;
-- **pendente de correções, reteste, confirmação das horas e decisão do patrocinador**.
+- **aprovado pela equipe de gerência**;
+- **aprovado pela equipe de desenvolvimento**;
+- **pendente apenas da decisão final do patrocinador**;
+- **com correções, retestes e ratificação formal das horas mantidos como pendências de acompanhamento**.
 
 ## 11. Aprovações
 

@@ -36,6 +36,18 @@ Este documento detalha os pacotes de trabalho da EAP do SubTracker, com foco em 
 | 1.5.3 | Ajustes e validação final | Pacote | Ronald, Rodrigo, Thiago | Critérios de sucesso |
 | 1.6.1 | Documentação final e entrega | Pacote | Gerência + equipe | Encerramento do projeto |
 
+## 2.1 Convenção de responsabilidade
+
+As atribuições individuais de prestação de contas são propostas da versão atual e dependem de ratificação formal. Para manter a coerência entre os documentos:
+
+- Ronald: assinaturas e painel;
+- Rodrigo: extratos e conciliação;
+- Thiago: serviços e tetos;
+- Gerência: pacotes 1.1.1, 1.1.2 e 1.6.1;
+- Matheus não integra a equipe de desenvolvimento.
+
+Davi, João, Michael e Vinicius aparecem no Plano como divisão nominal proposta dentro da gerência. Enquanto não houver ratificação, o responsável documental continua sendo o bloco "Gerência", conforme esta tabela.
+
 ## 3. Dicionário dos Elementos
 
 ### 3.1 Código 1.1.1 - Documentação e acompanhamento do projeto
