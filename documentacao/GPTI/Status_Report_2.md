@@ -4,6 +4,8 @@ Marco 3 contra a linha de base aprovada · Grupo de gerência: Davi Luiz Rodrigu
 
 **Como ler este relatório.** NI significa "não informado": o dado não foi fornecido ao grupo até a data de status. Nenhum valor foi estimado. Onde falta dado, o índice não foi calculado e a fórmula aparece com os números que já existem. A linha de base vem do Plano do Projeto v4.0, da EAP e do Dicionário (v2.1). O escopo anterior vem do Status Report 1 (SR1). A ferramenta de IA ajudou a montar as tabelas e revisar as fórmulas; a regra de crédito, a leitura dos índices e as decisões pedidas são do grupo.
 
+**Nota sobre o corte.** Este documento mantém o retrato de 02/11/2026. O Status Report Final, com corte em 29/11/2026, registra evolução posterior e complementa, mas não substitui nem altera os dados deste período.
+
 **Responsabilidades.** Ronald, Rodrigo e Thiago são responsáveis pelos módulos de produto definidos na RAM: assinaturas/painel, extratos/conciliação e serviços/tetos, respectivamente. A divisão individual da gerência é proposta no Plano; nos pacotes de gestão, o responsável documental é o bloco "Gerência" até ratificação formal. Matheus não integra a equipe de desenvolvimento.
 
 ## 1. Data de status e período coberto

@@ -1,6 +1,6 @@
 # Status Report 1 — SubTracker
 
-> **Registro histórico.** Este relatório descreve a entrega de front-end simulada verificada em outubro de 2026 e não representa o estado do repositório consultado em 28/11/2026, que já contém API própria e PostgreSQL. Os resultados, pendências e recomendações abaixo são preservados como evidência do corte original; não houve reteste nesta revisão documental e nenhum aceite formal é inferido.
+> **Registro histórico.** Este relatório descreve a entrega de front-end simulada verificada em outubro de 2026 e não representa o estado do repositório consultado em 28/11/2026, que já contém API própria e PostgreSQL. Os resultados, pendências e recomendações abaixo são preservados como evidência do corte original; não houve reteste nesta revisão documental e nenhum aceite formal é inferido. O Status Report Final, com corte em 29/11/2026, registra evolução posterior e complementa, mas não substitui nem altera os resultados deste corte.
 
 Verificação da entrega de front-end da PSW (Marco 1) · Grupo de gerência: Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes
 

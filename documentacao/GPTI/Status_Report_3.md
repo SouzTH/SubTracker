@@ -23,7 +23,7 @@ Encerramento · Grupo de gerência (GPTI): Davi Luiz Rodrigues da Conceição, J
 |---|---|---|
 | Escopo | **VERMELHO** | 2 de 18 pacotes testados têm critério verificado (1.3.1 e 1.4.2). 32 de 64 testes passaram, 20 falharam, 1 foi parcial e 11 não foram testáveis. Os pacotes 1.3.3, 1.4.3, 1.4.5 e 1.4.6 não têm nenhum teste aprovado |
 | Prazo | **VERMELHO** | IDP de 0,24 (VA 48,4 h ÷ VP 202,6 h). O caminho crítico ainda tem até 63,6 h por fazer, contra 24,0 h de capacidade nominal de 30/11 a 11/12. Pela capacidade, o trabalho restante termina por volta de 07/01/2027 |
-| Custo | **Em risco (indicativo)** | IDC de 1,11 (VA 48,4 h ÷ CR 43,5 h) e ENT de 204,9 h a 223,1 h contra 251 h de limite com contingência. O CR é parcial (só Ronald, Rodrigo e Thiago até 15/11, mais 8 h estimadas de Thiago), então o IDC está inflado e o ENT subestimado |
+| Custo | **Em risco (indicativo)** | IDC de 1,11 (VA 48,4 h ÷ CR 43,5 h) e ENT de 204,9 h a 223,1 h contra 251 h de limite com contingência. O CR é parcial (só Ronald, Rodrigo e Thiago até 15/11, mais 8 h estimadas de Thiago), então o IDC está inflado e o ENT subestimado. A estimativa agregada de 40,7 h para GPTI (seção 6) não foi incorporada ao CR nem aos índices |
 | Participação e comunicação | **VERMELHO** | Nos commits de 16 a 29/11, o trabalho de desenvolvimento é de Thiago (8 entregas em 22 e 23/11). Ronald e Rodrigo, donos dos pacotes 1.3.5, 1.4.5, 1.3.6 e 1.4.6, não têm commit no período. Houve reunião em 29/11 (seção 8.1); reunião semanal e revisão do cronograma: ver seção 8.1 |
 
 ### 2.1 Evolução
@@ -243,23 +243,25 @@ Na premissa pontual e no cenário adotado, o ENT de 223,1 h fica dentro dos 251 
 
 Planejado conforme o Plano, seção 7.6. Capacidade da linha de base: 4 h por semana por pessoa (0,8 h por dia útil). De 30/11 a 11/12 restam 10 dias úteis (8 h por pessoa).
 
-**Premissa das horas estimadas:** cada pessoa gastou 4 horas em cada dia com ao menos uma entrega no repositório, qualquer que seja o número de entregas no dia. Esses valores não vêm do apontamento da PSW [substituir pelas horas apontadas].
+**Estimativa de Thiago:** foram atribuídas 4 h a cada dia com ao menos uma entrega no repositório (22 e 23/11), totalizando 8 h. É uma estimativa baseada em commits, não um apontamento da PSW.
 
 | Pessoa | Disciplina | Planejado (h) | Apontado até 15/11 (h) | Estimado 16 a 29/11 (h) | Total (h) | Capacidade nominal 30/11 a 11/12 |
 |---|---|---|---|---|---|---|
 | Ronald | PSW | 70,3 | 11,5 | NI (sem commit no período) | 11,5 + NI | 8 h |
 | Rodrigo | PSW | 57,3 | ~10 | NI (sem commit no período) | ~10 + NI | 8 h |
 | Thiago | PSW | 64,3 | 14 | 8 (22 e 23/11) | 22 | 8 h |
-| Davi | GPTI | 9 | NI | [preencher] | NI | 8 h |
-| João | GPTI | 9 | NI | [preencher] | NI | 8 h |
-| Michael | GPTI | 9 | NI | [preencher] | NI | 8 h |
-| Vinicius | GPTI | 9 | NI | [preencher] | NI | 8 h |
+| Davi | GPTI | 9 | NI | NI (estimativa não distribuída) | NI individual | 8 h |
+| João | GPTI | 9 | NI | NI (estimativa não distribuída) | NI individual | 8 h |
+| Michael | GPTI | 9 | NI | NI (estimativa não distribuída) | NI individual | 8 h |
+| Vinicius | GPTI | 9 | NI | NI (estimativa não distribuída) | NI individual | 8 h |
 | **Total PSW** | | 192 | 35,5 | 8 | **43,5 (parcial)** | 24 h |
-| **Total GPTI** | | 36 | NI | [preencher] | NI | 32 h |
+| **Total GPTI** | | 36 | NI | **10 (estimativa agregada)** | **40,7 (estimativa agregada acumulada)** | 32 h |
 
 Horas estimadas de Thiago por dia: 22/11 (`bf8689f`, `7db0225`, `ce908c6`, `11dbc92`, `4e366fa`, `0351e93`): 4 h; 23/11 (`dc0822f`, `36c64b0`): 4 h.
 
-Das 192 h planejadas para os desenvolvedores, 148,5 h ainda não têm apontamento (192 − 43,5). **Início da medição de horas:** primeira semana com relato de Ronald, 19 a 23/10; de Thiago, 19/10; de Rodrigo, NI (SR3, seção 4.2.1); todas reconstituídas. As horas de 22 e 23/11 são estimadas, não reconstituídas por relato.
+**Estimativa agregada de GPTI:** o grupo indicou 5 h por semana no total, sem divisão por integrante. O Plano prevê início em 03/10/2026; até 29/11 são 57 dias decorridos (57 ÷ 7 = 8,14 semanas), portanto a estimativa acumulada é **40,7 h** (5 × 57 ÷ 7). O período de 16 a 29/11 corresponde a duas semanas, ou **10 h**. Como comparação, o Plano distribui 36 h entre os quatro integrantes; a estimativa agregada fica 4,7 h acima desse total planejado. Essa projeção não é apontamento ou reconstrução de horas reais, não pode ser atribuída individualmente ou por pacote e não altera a linha de base. Permanece fora do CR, IDC e ENT; esses indicadores continuam usando somente os valores explicitados nas seções 5.2 a 5.4.
+
+Das 192 h planejadas para os desenvolvedores, 156,5 h não têm relato de horas (192 − 35,5 h relatadas até 15/11). A diferença de 148,5 h (192 − 43,5 h) considera também as 8 h estimadas de Thiago e não deve ser lida como saldo calculado apenas com apontamentos. **Início da medição de horas:** primeira semana com relato de Ronald, 19 a 23/10; de Thiago, 19/10; de Rodrigo, NI (SR3, seção 4.2.1); todas reconstituídas. As horas de 22 e 23/11 são estimadas, não reconstituídas por relato.
 
 ## 7. Engajamento das partes interessadas
 

@@ -9,8 +9,8 @@
 | Revisão | 29/11/2026 |
 | Linha de base documental | Plano do Projeto v3.1, EAP revisada em 28/11/2026 e Dicionário da EAP v2.1 |
 | Repositório | SouzTH/SubTracker |
-| Versões analisadas | Status Reports 1, 2 e 3; plano, EAP e repositório em 29/11/2026 |
-| Revisão do repositório | commit `30ec3da` (`Alinhamento dos documentos de GPTI`) |
+| Versões analisadas | Status Reports 1, 2 e 3; Status Report Final (corte em 29/11/2026, como atualização complementar); plano, EAP e repositório em 29/11/2026 |
+| Revisão do repositório | commit `30ec3da` (`Alinhamento dos documentos de GPTI`); atualizações e testes posteriores conforme o Status Report Final (29/11/2026) |
 
 ## 1. Objetivo deste termo
 
@@ -18,7 +18,7 @@ Este documento registra o encerramento da etapa de trabalho da equipe de desenvo
 
 A avaliação é documental e técnica. O **Status Report 1**, com corte em 06/10/2026, é um registro histórico da entrega de front-end simulada e não representa o estado atual do repositório. Nenhum aceite formal foi localizado; este termo não substitui decisão do patrocinador.
 
-As equipes de gerência e de desenvolvimento aprovaram este termo de encerramento em conjunto, conforme a seção de aprovações. Essa aprovação interna não substitui a decisão final do patrocinador, que permanece pendente.
+O Status Report Final, com corte em 29/11/2026, é usado como evidência complementar do estado mais recente; não substitui os Status Reports 1, 2 ou 3 nem altera seus cortes históricos. As equipes de gerência e de desenvolvimento aprovaram este termo de encerramento em conjunto, conforme a seção de aprovações. Essa aprovação interna não substitui a decisão final do patrocinador, que permanece pendente.
 
 ## 2. Critérios de avaliação
 
@@ -28,7 +28,7 @@ A avaliação foi feita contra os seguintes documentos:
 - pacotes 1.3.1 a 1.3.6 da EAP e do Dicionário da EAP;
 - casos de uso UC01-UC18;
 - situação levantada pelo Status Report 1;
-- estado do repositório observado em 28/11/2026.
+- estado do repositório e testes de aceite registrados no Status Report Final em 29/11/2026.
 
 Os critérios de pacote são os registrados no Dicionário da EAP:
 
@@ -45,25 +45,27 @@ Os critérios de pacote são os registrados no Dicionário da EAP:
 
 | Pacote | Resultado da avaliação | Evidência consolidada | Situação |
 |---|---|---|---|
-| 1.3.1 Estrutura de front-end e rotas | Parcialmente atendido | O repositório possui React 19, Vite, TypeScript, rotas e layouts responsivos. O Status Report 1 registrou aprovação deste pacote no corte original. | Encerrado tecnicamente, sujeito a reteste |
-| 1.3.2 Assinaturas e dashboard | Parcialmente atendido | Há telas e lógica de cadastro, edição, pausa, exclusão, painel e integração com API. O Status Report 1 havia falhado o pacote por divergência da cobrança vencida. | Pendente a verificação funcional final |
-| 1.3.3 Serviços e cancelamento | Não atendido integralmente | A interface ainda não demonstra cadastro, edição e exclusão do catálogo, nem perfil Administrador. O link de cancelamento existe em partes da tela de detalhes. | Lacuna aberta |
-| 1.3.4 Tetos e consumo orçamentário | Não atendido integralmente | Há consumos e orçamentos no modelo atual, mas não foi localizada exclusão de teto (UC12). | Lacuna aberta |
-| 1.3.5 Extratos, histórico e conciliação | Não atendido integralmente | Existe importação de CSV e integração de assinaturas. Não foram localizadas API própria, histórico persistente de arquivos ou descarte persistente que comprovem UC15 e UC16. | Lacuna aberta |
-| 1.3.6 Relatório e tutorial | Não atendido integralmente | Existe tela de relatório e cálculos de distribuição/projeção; não foi localizado tutorial de uso dentro da aplicação. | Lacuna aberta |
+| 1.3.1 Estrutura de front-end e rotas | Verificado nos critérios testados | 2 de 3 testes passaram; o critério já havia passado no SR1. O teste de layout em 360 px permanece manual e não testado. | Verificado; aceite formal do patrocinador pendente |
+| 1.3.2 Assinaturas e dashboard | Parcialmente atendido | 5 de 6 testes passaram; o rótulo de cobrança vencida «Em -N dias» falhou (Q-01). | Pendente; corrigir e retestar |
+| 1.3.3 Serviços e cancelamento | Não atendido | 0 de 3 testes passaram; faltam busca de serviço e tutorial, e o link externo não foi testado. | Lacuna aberta |
+| 1.3.4 Tetos e consumo orçamentário | Parcialmente atendido | 3 de 5 testes passaram; faltam exclusão de teto (UC12) e criação de teto novo sem depender dos valores do seed. | Pendente |
+| 1.3.5 Extratos, histórico e conciliação | Parcialmente atendido | 2 de 4 testes passaram; `.txt` é aceito, CSV incompatível aparece como «Analisado» e os três layouts bancários não foram testados. | Pendente; validar formato e layouts |
+| 1.3.6 Relatório e tutorial | Parcialmente atendido | 2 de 3 testes passaram para relatório e projeção; o tutorial (UC18) não está disponível. | Pendente |
+
+O Status Report Final registra, no conjunto de 64 testes, **32 aprovados, 20 reprovados, 1 parcial e 11 não testáveis**. Somente os pacotes 1.3.1 e 1.4.2 foram marcados como verificados; isso não equivale a aceite formal do patrocinador.
 
 ## 4. Avaliação dos requisitos
 
 | Requisito | Resultado |
 |---|---|
-| RQ01 | Parcial. Total, próximas cobranças e consumo foram identificados em parte do repositório; o estado final requer reteste. |
-| RQ02 | Parcial. CSV e conciliação existem no front-end, mas histórico e descarte persistente não foram comprovados. |
-| RQ03 | Parcial. Cadastro, edição, pausa e exclusão estão implementados em parte; o aceite exige teste ponta a ponta. |
-| RQ04 | Parcial. Tetos e consumo existem, mas UC12 não foi atendida. |
-| RQ05 | Não atendido integralmente. Falta manutenção do catálogo e perfil Administrador; o link de cancelamento existe. |
-| RQ06 | Parcial. Relatório existe; falta tutorial e verificação independente dos cálculos no estado final. |
-| RQ07 | Parcial. Interface responsiva existe, mas perfis distintos não foram encontrados. |
-| RQ08 | Parcial. CSV é o formato identificado; não há evidência de pagamento real ou integração bancária direta. |
+| RQ01 | Parcial. Testes de totais e consumo passaram; o rótulo de cobrança vencida falhou (T1.3.2.5). |
+| RQ02 | Parcial. T1.3.5.1 e T1.3.5.3 passaram; validação do formato e teste com três layouts seguem pendentes. |
+| RQ03 | Atendido nos testes registrados. Operações do front-end e testes da API de assinaturas passaram; aceite formal do patrocinador permanece pendente. |
+| RQ04 | Parcial. Consumo foi testado, mas UC12 (exclusão de teto) falhou e criar teto novo não foi demonstrado. |
+| RQ05 | Não atendido. Busca/manutenção do catálogo e perfil Administrador não estão demonstrados; teste do link externo não foi executado. |
+| RQ06 | Parcial. Distribuição e projeção passaram; falta o tutorial (UC18). |
+| RQ07 | Parcial. Layout em 360 px não foi testado e o perfil de administrador não existe. |
+| RQ08 | Parcial. O teste de importação falhou para `.txt` e CSV incompatível; não há conexão bancária direta nem pagamento real demonstrados. |
 
 ## 5. Registro de trabalhos da equipe web
 
@@ -107,7 +109,7 @@ Foi criada a tela de relatório financeiro. Não foi localizado commit específi
 
 ### 6.1 Método utilizado
 
-Os commits não registram horas trabalhadas nem duração entre início e término. Portanto, este documento não atribui uma hora por commit como apontamento real. As horas abaixo vêm dos relatos documentados nos Status Reports 2 e 3 e das linhas-base dos documentos GPTI.
+Os commits não registram horas trabalhadas nem duração entre início e término. Portanto, este documento não atribui uma hora por commit como apontamento real. As horas relatadas abaixo vêm dos Status Reports 2, 3 e Final. A estimativa de 8 h de Thiago no Status Report Final e a estimativa agregada de GPTI de 5 h por semana são identificadas separadamente e não são tratadas como apontamentos reais.
 
 ### 6.2 Baselines documentais
 
@@ -116,24 +118,25 @@ Os commits não registram horas trabalhadas nem duração entre início e térmi
 | Linha de base histórica anterior (Dicionário/Plano) | 228 h | 23 h | 251 h |
 | Linha de base agregada adotada pela revisão atual | 138 h | 14 h | 152 h |
 | Status Report 2, custo realizado parcial | — | — | 14 h confirmadas em relatos |
-| Status Report 3, custo realizado parcial | — | — | 35,5 h confirmadas em relatos de 3 desenvolvedores |
+| Status Report 3 (corte 15/11), horas relatadas | — | — | 35,5 h de 3 desenvolvedores |
+| Status Report Final, CR parcial | — | — | 43,5 h: 35,5 h relatadas até 15/11 + 8 h estimadas para Thiago |
+| Estimativa agregada de GPTI até 29/11 | — | — | 40,7 h estimadas; não incluídas no CR |
 
-A baseline agregada atual é de **138 h de trabalho + 14 h de contingência = 152 h**. A decomposição anterior de 228 h + 23 h permanece apenas como referência histórica não ratificada.
+A linha de base agregada adotada no Plano é de **138 h de trabalho + 14 h de contingência = 152 h**. O Status Report Final também apresenta cálculos usando 228 h de ONT e 23 h de contingência, da decomposição histórica do Dicionário. Não há reconciliação ou aprovação formal que permita tratar essas duas bases como equivalentes; por isso, este termo as mantém distintas. A estimativa GPTI de 40,7 h também não altera a linha de base nem é somada ao CR.
 
 ### 6.3 Horas relatadas por pessoa
 
-| Pessoa | Relato consolidado no SR2/SR3 | Situação |
-|---|---:|---|
-| Ronald | 11,5 h | 6 h (19 a 23/10) + aproximadamente 5,5 h (10 a 13/11) |
-| Rodrigo | 10 h | Relato aproximado em quatro semanas, sem divisão por semana |
-| Thiago | 14 h | 8 h até 02/11 + 6 h na semana de 03 a 09/11 |
-| Davi | NI | Nenhuma hora apontada |
-| João | NI | Nenhuma hora apontada |
-| Michael | NI | Nenhuma hora apontada |
-| Vinicius | NI | Nenhuma hora apontada |
-| **Total parcial** | **35,5 h** | Apenas 3 das 7 pessoas |
+| Pessoa/grupo | Relatado até 15/11 | Estimado depois de 15/11 | Situação até 29/11 |
+|---|---:|---:|---|
+| Ronald | 11,5 h | NI | Horas posteriores a 15/11 não informadas |
+| Rodrigo | ~10 h | NI | Relato aproximado em quatro semanas; horas posteriores a 15/11 não informadas |
+| Thiago | 14 h | 8 h | As 8 h de 22 e 23/11 são estimadas a partir de commits, não apontadas |
+| **Total PSW** | **35,5 h** | **8 h** | **43,5 h parciais** no Status Report Final; mistura horas relatadas e estimadas |
+| Davi, João, Michael e Vinicius (GPTI) | NI | Não distribuído individualmente | Não há apontamento individual; estimativa agregada de 40,7 h para o grupo |
 
-O valor de 35,5 h é o **custo realizado parcial registrado nos reports**. Não representa o total de horas efetivamente trabalhadas no projeto.
+As 40,7 h de GPTI correspondem à estimativa informada de **5 h por semana para o grupo inteiro**, não por pessoa. O Plano registra início em 03/10/2026; entre 03/10 e 29/11 decorrem 57 dias, equivalentes a 8,14 semanas. Cálculo: 5 × 57 ÷ 7 = **40,7 h**. No período de 16 a 29/11, a parcela estimada é 10 h (duas semanas). A estimativa não foi repartida entre integrantes ou pacotes e não representa horas comprovadamente trabalhadas.
+
+As 35,5 h relatadas até 15/11 são um subtotal parcial de três desenvolvedores; as 8 h posteriores de Thiago são uma estimativa. Nenhum desses valores representa o total de horas efetivamente trabalhadas no projeto.
 
 ### 6.4 Horas por atividade e funcionalidade
 
@@ -141,8 +144,9 @@ O valor de 35,5 h é o **custo realizado parcial registrado nos reports**. Não 
 |---|---:|---|
 | 1.4.1 Estrutura da API e banco | Aproximadamente 25,5 h | Ronald e Thiago; alocação não foi ratificada pelo responsável nominal Rodrigo |
 | 1.5.1 Integração front-end/API | Aproximadamente 10 h atribuídas a Rodrigo | Validação e atribuição final pendentes |
-| 1.1.1 Documentação e acompanhamento | 16 h registradas na tabela de VA do SR3 | Fonte e responsável não demonstrados; não entra no CR parcial de 35,5 h sem confirmação |
-| 1.1.2 Monitoramento e comunicação | 20 h registradas na tabela de VA do SR3 | Fonte e responsável não demonstrados; não entra no CR parcial de 35,5 h sem confirmação |
+| 1.1.1 Documentação e acompanhamento | 16 h registradas na tabela de VA do SR3 | Fonte e responsável não demonstrados; não entram no CR parcial do Status Report Final sem confirmação |
+| 1.1.2 Monitoramento e comunicação | 20 h registradas na tabela de VA do SR3 | Fonte e responsável não demonstrados; não entram no CR parcial do Status Report Final sem confirmação |
+| GPTI (grupo) | 40,7 h estimadas até 29/11 | Estimativa agregada de 5 h/semana; sem alocação individual ou por pacote; não entra no CR |
 | 1.3.x Front-end | Sem apontamento completo por integrante | Apenas o histórico de commits pode sustentar a execução |
 | Demais pacotes | NI | Sem relato suficiente por pacote |
 
@@ -165,6 +169,7 @@ Os commits comprovam a existência de trabalho, mas não o tempo efetivamente ga
 
 Os seguintes itens permanecem fora de um encerramento integral:
 
+- correção do rótulo de cobrança vencida no pacote 1.3.2 (Q-01);
 - UC05, UC07 e UC08: cadastro, edição e exclusão do catálogo de serviços;
 - UC12: exclusão efetiva de teto;
 - UC15: histórico persistente de arquivos importados;
@@ -172,11 +177,13 @@ Os seguintes itens permanecem fora de um encerramento integral:
 - UC18: tutorial completo e orientações mais detalhadas de cancelamento dentro da aplicação;
 - perfil administrativo distinto do usuário comum;
 - rejeição clara de CSV incompatível, PDF e arquivo vazio;
-- reteste independente da versão corrigida e evidência formal de aceite.
+- endpoints de serviços (1.4.3), extratos (1.4.5) e relatório (1.4.6);
+- testes manuais pendentes, incluindo layout móvel em 360 px, link externo de cancelamento, três layouts bancários, instalação em máquina limpa e teste com usuários;
+- reteste independente da versão corrigida e evidência formal de aceite do patrocinador.
 
 ## 8. Situação geral do projeto
 
-O estado atual, em 29/11/2026, contém frontend React/Vite/TypeScript, API Express/TypeScript, Prisma e PostgreSQL. Isso representa avanço em relação ao front-end histórico testado no SR1 e às premissas antigas de `json-server`.
+O estado atual, em 29/11/2026, contém frontend React/Vite/TypeScript, API Express/TypeScript, Prisma e PostgreSQL. Isso representa avanço em relação ao front-end histórico testado no SR1 e às premissas antigas de `json-server`. O Status Report Final registra 32 testes aprovados, 20 reprovados, 1 parcial e 11 não testáveis; apenas os pacotes 1.3.1 e 1.4.2 foram marcados como verificados, ainda sem aceite formal do patrocinador.
 
 ## 9. Lições aprendidas
 
@@ -191,9 +198,9 @@ Por fim, aprendemos a importância da proatividade. A equipe avançava melhor qu
 
 ## 10. Conclusão
 
-A equipe web entregou estrutura navegável, telas de assinatura, painel, relatório, tetos em parte da implementação, importação de CSV e integração com API. Contudo, os pacotes 1.3.3, 1.3.4, 1.3.5 e 1.3.6 não possuem evidência suficiente para aceite integral segundo os critérios do Dicionário da EAP.
+A equipe web entregou estrutura navegável, telas de assinatura, painel, relatório, tetos em parte da implementação, importação de CSV e integração com API. Conforme o Status Report Final, os testes registraram 32 aprovações, 20 reprovações, 1 resultado parcial e 11 casos não testáveis, de 64. Os pacotes 1.3.1 e 1.4.2 foram verificados; o restante do escopo mantém pendências, incluindo a cobrança vencida (1.3.2), serviços, tetos, importação, tutorial e endpoints das APIs.
 
-Os Status Reports 1, 2 e 3 mostram progresso parcial, mas também falta de retestes, decisões formais, apontamento completo e controle das mudanças. Portanto, o encerramento desta versão é:
+Os Status Reports 1, 2 e 3 preservam seus cortes históricos; o Status Report Final complementa o quadro em 29/11. Permanecem pendentes o aceite do patrocinador, retestes manuais, decisões formais e apontamentos completos. A estimativa de 40,7 h para GPTI é agregada e não comprovada, portanto não altera as horas realizadas ou o CR. Portanto, o encerramento desta versão é:
 
 - **aprovado pela equipe de gerência**;
 - **aprovado pela equipe de desenvolvimento**;
