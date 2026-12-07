@@ -129,12 +129,12 @@ Marco 3 contra a linha de base aprovada · Grupo de gerência: Davi Luiz Rodrigu
 
 | Medida | Fórmula | Conta com os dados atuais | Valor |
 | --- | --- | --- | --- |
-| VPr | VA − VP | 16 − 165,5 | −149,5 h |
-| VC | VA − CR | 16 − 14 | +2 h (parcial) |
-| IDP | VA ÷ VP | 16 ÷ 165,5 | 0,097 |
-| IDC | VA ÷ CR | 16 ÷ 14 | 1,14 (parcial) |
+| VPr | VA − VP | 16 − 165,5 = −149,5 h, usando o VA mínimo comprovado | Não usado como variação consolidada; VA parcial |
+| VC | VA − CR | 16 − 14 = +2 h, usando VA mínimo e CR parcial | Não usado como variação consolidada; VA e CR parciais |
+| IDP | VA ÷ VP | 16 ÷ 165,5 = 0,097, apenas aritmética sobre VA mínimo | **Não calculado** |
+| IDC | VA ÷ CR | 16 ÷ 14 = 1,14, apenas aritmética sobre VA mínimo e CR parcial | **Não calculado** |
 
-**Motivo.** O VA só inclui um pacote e o CR só inclui 2 de 7 integrantes. Dividir 16 h de VA por 14 h de CR daria um IDC que só reflete apontamento parcial (5 integrantes ainda sem apontar), não custo baixo. Com esses dados, qualquer índice mede a falta de informação e não o desempenho do projeto. Os índices serão calculados quando houver VA, CR e a semana de início da medição declarada.
+**Motivo.** O VA só inclui um pacote e o CR só inclui 2 de 7 integrantes. As divisões exibidas na coluna de conta são referências aritméticas, não índices válidos para avaliar o projeto: IDP e IDC permanecem **não calculados** até haver VA e CR suficientemente completos. A VC também não representa uma variação consolidada enquanto o CR for parcial. Os índices serão calculados quando houver VA, CR e a semana de início da medição declarada.
 
 ## 9. Previsão
 

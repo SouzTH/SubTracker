@@ -14,6 +14,22 @@ Verificação da entrega de front-end da PSW (Marco 1) · Grupo de gerência: Da
 - **Origem da evidência:** parte dos testes foi executada pelo grupo (itens 2, 3, 7 a 10 e 13 a 15 do questionário de verificação) e parte pela ferramenta GitHub Copilot, que leu o repositório e executou a bateria de testes. O `db.json` foi copiado antes da bateria da ferramenta e restaurado ao final (SHA-256 `AE9F32537D06F05BA172146B1F486143C626A4A32D8C65C82785474031AC56B6`). Os resultados da ferramenta entram como evidência; a conclusão de cada pacote é do grupo. A base de teste continha um valor inserido pelo próprio grupo (Spotify trimestral de R$ 200.000.001,90); ele não é defeito da PSW e não entra nas questões.
 - **Fora deste relatório:** cronograma, custo e valor agregado (Status Report 2). Os resultados abaixo comparam a entrega com o critério do Dicionário e não avaliam prazo.
 
+### Roteiro para reproduzir a verificação
+
+Este roteiro organiza os comandos e verificações registrados no corte. Ele não comprova que cada passo abaixo foi executado pela gerência na máquina original: o relatório original não registrou a identificação dessa máquina, as versões do ambiente nem as credenciais usadas. Esses dados permanecem **NI** e precisam ser preenchidos em um novo reteste; não devem ser inferidos retrospectivamente.
+
+| Etapa | Procedimento | Registro/resultado esperado |
+|---|---|---|
+| 1. Identificar o ambiente | Registrar responsável, computador da gestão, sistema operacional/versão, Node.js, npm, navegador/versão e commit ou tag testado. | Responsável, máquina, versões e commit/tag: **NI no corte histórico** (Q-13). |
+| 2. Preparar o projeto | Na raiz do projeto, abrir o terminal e executar `npm install`. Usar a versão do repositório que será identificada na etapa 1. | Instalação concluída; guardar a saída e registrar erros. |
+| 3. Compilar | Executar `npm run build`. | O build deve concluir sem erro para reproduzir o item 4. |
+| 4. Iniciar os serviços | Em um terminal, executar `npm run server`; em outro, na mesma raiz, executar `npm run dev`. | Registrar as saídas, URLs/portas apresentadas e qualquer erro. Não foi registrado no corte qual terminal ou porta foram usados. |
+| 5. Abrir a aplicação | Acessar no navegador a URL informada pelo servidor de desenvolvimento e entrar com uma conta de teste autorizada. | URL, identificação da conta de teste (sem senha) e resultado do login; conta/URL do corte: **NI**. |
+| 6. Repetir os casos do questionário | Executar os casos já citados nas seções 3 e 4, anotando resultado, evidência (captura/log) e número do item: navegação/layout (7–10), operações de assinatura e persistência (13–20), painel (22–24), serviços (25–32), tetos (33–39), importação (40–49), relatório/tutorial (50–55) e itens adicionais (56–59). | Comparar cada resultado com o critério do Dicionário e atualizar a classificação somente após o reteste. |
+| 7. Preservar dados e fechar o teste | Registrar o estado da base de teste antes e depois. Se os dados precisarem ser restaurados, guardar uma cópia e documentar a restauração e os hashes. | A restauração e o hash informados neste relatório referem-se à bateria da ferramenta; não são evidência de restauração na máquina da gestão. |
+
+O roteiro permite repetir a sequência técnica conhecida sem transformar lacunas do registro histórico em fatos. Um reteste futuro deve anexar as evidências de cada etapa, identificar a versão testada e atualizar as questões correspondentes; não altera os resultados históricos deste relatório.
+
 ## 2. Situação geral
 
 **VERMELHO — a entrega não está pronta para recomendação de aceite.**

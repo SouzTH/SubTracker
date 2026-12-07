@@ -180,9 +180,14 @@ O estado atual, em 29/11/2026, contém frontend React/Vite/TypeScript, API Expre
 
 ## 9. Lições aprendidas
 
-Durante o projeto, a equipe aprendeu a gerenciar outras equipes e a compreender que liderança envolve coordenação, acompanhamento das atividades, distribuição de responsabilidades e apoio à tomada de decisões. Também desenvolveu noções de comunicação em diferentes contextos, aprendendo a manter alinhamento entre desenvolvimento, gerência e patrocinador por meio de reuniões, relatos, registros e feedback.
+Durante o projeto, aprendemos a trabalhar em equipe e a nos apoiar nos períodos de indisponibilidade. Quando um integrante não podia realizar as tarefas previstas em determinado dia, outra pessoa do grupo assumia aquelas atividades para manter o trabalho em andamento. Essa experiência mostrou a importância de compartilhar o contexto das tarefas e combinar a cobertura entre os integrantes, para que o andamento não dependa de uma única pessoa.
 
-A experiência reforçou a importância de documentar os fatos, as decisões, as horas trabalhadas, as mudanças de escopo e os resultados dos testes. A ausência ou o atraso desses registros prejudicou a medição do projeto e evidenciou que o trabalho em equipe depende de participação ativa, organização de informações e integração contínua. Ao final, a equipe reconheceu que comunicação clara, documentação consistente e colaboração entre os integrantes são fundamentais para gerenciar o projeto e evitar divergências.
+Também aprendemos que é importante documentar os fatos e as atividades enquanto o trabalho acontece. Quando faltava documentação, precisávamos voltar a conversas e registros para recuperar informações que haviam se perdido no caminho. Isso dificultava o acompanhamento e a consolidação do que foi realizado. Em trabalhos futuros, devemos registrar decisões, atividades, responsáveis e horas no momento em que ocorrerem, mantendo esses registros acessíveis ao grupo.
+
+Além de documentar os fatos, aprendemos a nos comunicar melhor com pessoas que não faziam parte do nosso ciclo social. Por meio de conversas presenciais informais, reuniões e diálogos no Teams, trocávamos informações com o grupo da PSW e fortalecíamos o alinhamento entre as equipes. Essa experiência mostrou que adaptar a comunicação aos diferentes interlocutores e manter o diálogo aberto facilita a colaboração e a troca de informações ao longo do projeto.
+
+Por fim, aprendemos a importância da proatividade. A equipe avançava melhor quando algum integrante tomava a iniciativa de incentivar os demais, identificar o que precisava ser feito e agir para dar continuidade às tarefas. Em projetos futuros, queremos manter essa iniciativa compartilhada, comunicando bloqueios e próximos passos e estimulando a participação de todo o grupo.
+
 
 ## 10. Conclusão
 
@@ -192,13 +197,20 @@ Os Status Reports 1, 2 e 3 mostram progresso parcial, mas também falta de retes
 
 - **aprovado pela equipe de gerência**;
 - **aprovado pela equipe de desenvolvimento**;
-- **pendente apenas da decisão final do patrocinador**;
+- **pendente da decisão final e assinatura do patrocinador**;
 - **com correções, retestes e ratificação formal das horas mantidos como pendências de acompanhamento**.
 
 ## 11. Aprovações
 
 | Parte | Nome | Decisão | Data |
 |---|---|---|---|
-| Patrocinador | Diogo Silveira Mendonça | Pendente | |
-| Gerência do projeto | Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes | Aprovado | 29/11/2026 |
-| Equipe de desenvolvimento web | Ronald Teixeira de Assis, Rodrigo Américo Nascimento D'Icarahy e Thiago Souza da Silva | Aprovado | 29/11/2026 |
+| Gerência do projeto | Davi Luiz Rodrigues da Conceição, João Henrique Lima Gualberto, Michael Patrick Ferreira da Silva Borba e Vinicius da Silva Mendes | Aprovado, conforme registro deste termo | 29/11/2026 |
+| Equipe de desenvolvimento web | Ronald Teixeira de Assis, Rodrigo Américo Nascimento D'Icarahy e Thiago Souza da Silva | Aprovado, conforme registro deste termo | 29/11/2026 |
+
+### Decisão do patrocinador
+
+| Parte | Nome | Decisão | Data | Assinatura (manual ou eletrônica) |
+|---|---|---|---|---|
+| Patrocinador | Diogo Silveira Mendonça | **Pendente** — [ ] Aprovar [ ] Rejeitar |  |  |
+
+**Condição de encerramento formal:** a decisão e a assinatura do patrocinador não foram fornecidas neste registro. A linha pendente não representa aprovação; este documento registra o estado da avaliação e não deve ser interpretado como autorização final de encerramento até que o patrocinador selecione Aprovar ou Rejeitar e preencha a data e a assinatura.
